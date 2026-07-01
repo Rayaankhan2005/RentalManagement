@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Create Account — Estate Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    h1,h2,h3 { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    .left-panel { background: linear-gradient(160deg, #0d1829 0%, #111c2d 50%, #1a2f4a 100%); }
+    .input-field {
+        width: 100%; padding: 0.75rem 1rem 0.75rem 2.75rem;
+        background: #f7f9fb; border: 1.5px solid #e0e3e5; border-radius: 0.6rem;
+        font-size: 14px; color: #191c1e; outline: none; transition: all 0.2s;
+    }
+    .input-field:focus { background: #fff; border-color: #111c2d; box-shadow: 0 0 0 3px rgba(17,28,45,0.08); }
+    .input-field::placeholder { color: #aab0bc; }
+    .btn-primary {
+        width: 100%; padding: 0.85rem; background: #111c2d; color: #fff;
+        border: none; border-radius: 0.7rem; font-family: 'Manrope', sans-serif;
+        font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s;
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { background: #1e3a5f; box-shadow: 0 4px 16px rgba(17,28,45,0.25); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* Role cards */
+    .role-card { cursor: pointer; border: 2px solid #e0e3e5; border-radius: 0.75rem; padding: 1rem; transition: all 0.2s; background: #f7f9fb; }
+    .role-card:hover { border-color: #111c2d; background: white; }
+    .role-card.selected { border-color: #111c2d; background: white; box-shadow: 0 0 0 3px rgba(17,28,45,0.08); }
+    .role-card .check { display: none; }
+    .role-card.selected .check { display: flex; }
+
+    /* Password strength */
+    .strength-bar { height: 3px; border-radius: 2px; transition: all 0.3s; }
+</style>
+</head>
+<body class="min-h-screen flex">
+
+<!-- Left Panel — Branding -->
+<div class="left-panel hidden lg:flex lg:w-[42%] flex-col justify-between p-12 relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white opacity-[0.03]"></div>
+    <div class="absolute bottom-0 -left-16 w-64 h-64 rounded-full bg-white opacity-[0.03]"></div>
+
+    <div class="relative z-10">
+        <div class="flex items-center gap-2.5 mb-16">
+            <div class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center border border-white/20">
+                <span class="material-symbols-outlined text-white text-[20px]" style="font-variation-settings:'FILL' 1;">architecture</span>
+            </div>
+            <span class="text-white font-bold text-[17px]" style="font-family:Manrope,sans-serif;">Estate Ledger</span>
+        </div>
+
+        <h1 class="text-white text-[30px] font-bold leading-tight mb-4" style="font-family:Manrope,sans-serif;">
+            Join as an Admin<br/>
+            <span style="color:#bcc7de;">or as a Tenant.</span>
+        </h1>
+        <p class="text-white/50 text-[14px] leading-relaxed mb-10">
+            Two roles, one platform. Owners manage properties and finances. Tenants manage their lease and complaints.
+        </p>
+
+        <!-- Role comparison -->
+        <div class="space-y-4">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="material-symbols-outlined text-white/70 text-[16px]" style="font-variation-settings:'FILL' 1;">admin_panel_settings</span>
+                    <span class="text-white text-[13px] font-bold" style="font-family:Manrope,sans-serif;">Admin / Owner</span>
+                </div>
+                <div class="space-y-1.5">
+                    {% for f in ['Manage properties & tenants', 'Track revenue & payments', 'Approve applications', 'Handle maintenance'] %}
+                    <div class="flex items-center gap-2 text-[12px] text-white/50">
+                        <span class="material-symbols-outlined text-white/30 text-[13px]">check</span>{{ f }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="material-symbols-outlined text-white/70 text-[16px]" style="font-variation-settings:'FILL' 1;">person</span>
+                    <span class="text-white text-[13px] font-bold" style="font-family:Manrope,sans-serif;">Tenant / Resident</span>
+                </div>
+                <div class="space-y-1.5">
+                    {% for f in ['Browse & apply for units', 'Pay rent & view history', 'Submit complaints', 'View lease documents'] %}
+                    <div class="flex items-center gap-2 text-[12px] text-white/50">
+                        <span class="material-symbols-outlined text-white/30 text-[13px]">check</span>{{ f }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="relative z-10 border-t border-white/10 pt-8">
+        <p class="text-white/30 text-[12px]">Already have an account? <a href="/login" class="text-white/60 hover:text-white font-semibold underline underline-offset-2">Sign in</a></p>
+    </div>
+</div>
+
+<!-- Right Panel — Form -->
+<div class="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white overflow-y-auto">
+    <!-- Mobile logo -->
+    <div class="lg:hidden flex items-center gap-2 mb-10">
+        <div class="w-8 h-8 bg-[#111c2d] rounded-lg flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings:'FILL' 1;">architecture</span>
+        </div>
+        <span class="font-bold text-[16px] text-[#111c2d]" style="font-family:Manrope,sans-serif;">Estate Ledger</span>
+    </div>
+
+    <div class="w-full max-w-[420px]">
+        <div class="mb-7">
+            <h2 class="text-[26px] font-bold text-[#111c2d] mb-1.5">Create your account</h2>
+            <p class="text-[14px] text-[#505f76]">Get started in under a minute.</p>
+        </div>
+
+        <!-- Error message -->
+        {% if error %}
+        <div class="mb-5 flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-[13px] font-medium bg-red-50 text-red-700 border border-red-200">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">error</span>
+            {{ error }}
+        </div>
+        {% endif %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="mb-5 space-y-2">
+            {% for category, message in messages %}
+            <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-[13px] font-medium
+                {{ 'bg-red-50 text-red-700 border border-red-200' if category == 'error' else 'bg-green-50 text-green-700 border border-green-200' }}">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">
+                    {{ 'error' if category == 'error' else 'check_circle' }}
+                </span>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form action="/register" method="POST" class="space-y-5" id="regForm">
+            <!-- Role Selection -->
+            <div>
+                <label class="block text-[12px] font-semibold text-[#505f76] mb-2 uppercase tracking-wide">I am a</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Admin card -->
+                    <div class="role-card selected" id="card-admin" onclick="selectRole('Admin')">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="w-8 h-8 rounded-lg bg-[#111c2d] flex items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings:'FILL' 1;">admin_panel_settings</span>
+                            </div>
+                            <div class="check w-5 h-5 rounded-full bg-[#111c2d] items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings:'FILL' 1;">check</span>
+                            </div>
+                        </div>
+                        <p class="text-[13px] font-bold text-[#111c2d]">Admin</p>
+                        <p class="text-[11px] text-[#505f76] mt-0.5">Property owner / manager</p>
+                    </div>
+                    <!-- Tenant card -->
+                    <div class="role-card" id="card-tenant" onclick="selectRole('Tenant')">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="w-8 h-8 rounded-lg bg-[#eceef0] flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[#505f76] text-[16px]" style="font-variation-settings:'FILL' 1;">person</span>
+                            </div>
+                            <div class="check w-5 h-5 rounded-full bg-[#111c2d] items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings:'FILL' 1;">check</span>
+                            </div>
+                        </div>
+                        <p class="text-[13px] font-bold text-[#111c2d]">Tenant</p>
+                        <p class="text-[11px] text-[#505f76] mt-0.5">Resident / renter</p>
+                    </div>
+                </div>
+                <input type="hidden" name="role" id="roleInput" value="Admin"/>
+            </div>
+
+            <!-- Full Name -->
+            <div>
+                <label class="block text-[12px] font-semibold text-[#505f76] mb-1.5 uppercase tracking-wide">Full Name</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#aab0bc] text-[18px]">person</span>
+                    <input type="text" name="name" placeholder="John Doe"
+                        class="input-field" required autocomplete="name"/>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label class="block text-[12px] font-semibold text-[#505f76] mb-1.5 uppercase tracking-wide">Email Address</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#aab0bc] text-[18px]">alternate_email</span>
+                    <input type="email" name="email" placeholder="you@example.com"
+                        class="input-field" required autocomplete="email"/>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label class="block text-[12px] font-semibold text-[#505f76] mb-1.5 uppercase tracking-wide">Password</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#aab0bc] text-[18px]">lock</span>
+                    <input type="password" name="password" id="regPassword" placeholder="Min. 6 characters"
+                        class="input-field pr-11" required autocomplete="new-password"
+                        oninput="checkStrength(this.value)"/>
+                    <button type="button" onclick="toggleRegPassword()" tabindex="-1"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-[#aab0bc] hover:text-[#505f76] transition-colors">
+                        <span class="material-symbols-outlined text-[18px]" id="regEyeIcon">visibility</span>
+                    </button>
+                </div>
+                <!-- Strength indicator -->
+                <div class="flex gap-1 mt-2" id="strengthBars">
+                    <div class="strength-bar flex-1 bg-[#e0e3e5]" id="bar1"></div>
+                    <div class="strength-bar flex-1 bg-[#e0e3e5]" id="bar2"></div>
+                    <div class="strength-bar flex-1 bg-[#e0e3e5]" id="bar3"></div>
+                    <div class="strength-bar flex-1 bg-[#e0e3e5]" id="bar4"></div>
+                </div>
+                <p class="text-[11px] text-[#aab0bc] mt-1" id="strengthLabel"></p>
+            </div>
+
+            <!-- Submit -->
+            <div class="pt-1">
+                <button type="submit" class="btn-primary">
+                    Create Account
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- Sign in link -->
+        <div class="flex items-center gap-3 my-6">
+            <div class="flex-1 h-px bg-[#e0e3e5]"></div>
+            <span class="text-[12px] text-[#aab0bc] font-medium">Have an account?</span>
+            <div class="flex-1 h-px bg-[#e0e3e5]"></div>
+        </div>
+
+        <a href="/login"
+            class="flex items-center justify-center gap-2 w-full py-3 border border-[#e0e3e5] rounded-[0.7rem] text-[13px] font-semibold text-[#505f76] hover:border-[#111c2d] hover:text-[#111c2d] transition-all">
+            <span class="material-symbols-outlined text-[16px]">login</span>
+            Sign In Instead
+        </a>
+
+        <p class="text-center text-[12px] text-[#aab0bc] mt-6">
+            <a href="/" class="hover:text-[#505f76] transition-colors">← Back to home</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function selectRole(role) {
+    document.getElementById('roleInput').value = role;
+    document.getElementById('card-admin').classList.toggle('selected', role === 'Admin');
+    document.getElementById('card-tenant').classList.toggle('selected', role === 'Tenant');
+}
+
+// Pre-select role from ?role= query param (set by landing page)
+(function() {
+    var params = new URLSearchParams(window.location.search);
+    var r = params.get('role');
+    if (r === 'Tenant' || r === 'Admin') selectRole(r);
+})();
+
+function toggleRegPassword() {
+    var input = document.getElementById('regPassword');
+    var icon  = document.getElementById('regEyeIcon');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+    } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+    }
+}
+
+function checkStrength(pw) {
+    var bars   = ['bar1','bar2','bar3','bar4'];
+    var colors = ['#ba1a1a', '#f59e0b', '#10b981', '#111c2d'];
+    var labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+    var score  = 0;
+    if (pw.length >= 6)  score++;
+    if (pw.length >= 10) score++;
+    if (/[A-Z]/.test(pw) || /[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+    bars.forEach(function(id, i) {
+        document.getElementById(id).style.background = i < score ? colors[score - 1] : '#e0e3e5';
+    });
+    document.getElementById('strengthLabel').textContent = pw.length > 0 ? labels[score] : '';
+    document.getElementById('strengthLabel').style.color = score > 0 ? colors[score - 1] : '#aab0bc';
+}
+</script>
+</body>
+</html>

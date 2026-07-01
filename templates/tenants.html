@@ -1,0 +1,447 @@
+{% extends "base.html" %}
+{% block title %}Estate Ledger | Tenant Management{% endblock %}
+{% block content %}
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col py-6 w-60 border-r border-[#e8edf2] bg-white dark:bg-slate-900 z-50">
+    <div class="px-5 mb-2 flex items-center gap-3 border-b border-[#f0f4f8] pb-4">
+        <div class="rounded-xl w-9 h-9 flex items-center justify-center" style="background: linear-gradient(135deg, #111c2d 0%, #1e3a5f 100%);">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
+        </div>
+        <div>
+            <h1 class="font-manrope text-[15px] font-bold text-[#111c2d] dark:text-white leading-tight">Estate Ledger</h1>
+            <p class="text-[9px] uppercase tracking-widest text-[#79849a] font-bold">Admin Portal</p>
+        </div>
+    </div>
+    <nav class="flex-1 px-3 space-y-0.5 mt-2">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/dashboard">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="font-manrope text-[13px]">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/properties">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <span class="font-manrope text-[13px]">Properties</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#111c2d] text-white font-semibold text-[13px] shadow-sm" href="/tenants">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span class="font-manrope text-[13px]">Tenants</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/financials">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="font-manrope text-[13px]">Revenue</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/maintenance">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <span class="font-manrope text-[13px]">Maintenance</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/settings">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span class="font-manrope text-[13px]">Settings</span>
+        </a>
+        <a href="/applications" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span class="font-manrope text-[13px]">Applications</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/admin/users">
+            <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+            <span class="font-manrope text-[13px]">Users</span>
+        </a>
+    </nav>
+    <div class="px-4 mt-auto border-t border-[#f0f4f8] pt-3 space-y-1">
+        <button onclick="document.getElementById('addTenantModal').showModal()" class="w-full flex items-center justify-center gap-2 py-2.5 bg-primary-container text-white rounded-lg font-semibold text-[13px] hover:opacity-90 shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">person_add</span>
+            Add Tenant
+        </button>
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#ba1a1a]/80 hover:bg-red-50/60 hover:text-[#ba1a1a] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="font-manrope text-[13px]">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-60 h-14 flex items-center justify-between px-8 z-40 bg-white/95 backdrop-blur-md border-b border-[#e8edf2]">
+    <div class="flex items-center bg-white border border-[#e0e3e5] px-3 py-1.5 rounded-md w-72 lg:w-96 shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-[18px] mr-2">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-[13px] w-full text-on-surface p-0 outline-none" placeholder="Search tenants..." type="text"/>
+    </div>
+    <div class="flex items-center gap-5">
+        <div class="flex items-center gap-2">
+            <button class="relative p-1.5 text-secondary hover:bg-[#eceef0] rounded-md transition-colors">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-error rounded-full border border-surface"></span>
+            </button>
+        </div>
+        <div class="h-6 w-[1px] bg-outline-variant/40"></div>
+        <div class="flex items-center gap-2.5">
+            <div class="text-right hidden sm:block">
+                <p class="text-[13px] font-bold text-primary-container leading-tight">{{ session.get('name', 'Admin') }}</p>
+                <p class="text-[10px] text-secondary font-medium">{{ session.get('role', 'Admin') }}</p>
+            </div>
+            <img alt="Profile" class="w-8 h-8 rounded-full object-cover border border-[#e0e3e5]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvJpj06kbB5j3HkoxFDRXE1iWe9QW_yWVPPRy2vABgFYdz4FU4Dgp5rDjBfH9Gz7ruhtjlRZLucsvQ0Gxhqlgtq6wsSY947dM0qlPTnQEKTv6I9Yv-YaJyGOoUXTmrp9CrAO7pwyU47tG23Ohm-CIBa8b0JwadpJqA_gtXiin-JgNJuUoCMSJAhTpYlmqpTaD9M-PBEjxldBNP4Bbv41UtecVtAvTbkWGS0T3LiXLm9AI33y60M0qfUiCaxc41z5_5Co9iKoO8ZQ"/>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="ml-60 pt-20 px-6 sm:px-8 pb-12 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-primary-container tracking-tight font-headline">Tenant Management</h2>
+                <p class="text-secondary text-[13px] font-medium mt-1">Overview of {{ tenants|length }} active residents across your portfolio.</p>
+            </div>
+            <button onclick="document.getElementById('addTenantModal').showModal()" class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-semibold text-[13px] flex items-center gap-2 shadow-sm hover:opacity-90 transition-opacity w-fit">
+                <span class="material-symbols-outlined text-[18px]">person_add</span>
+                Add New Tenant
+            </button>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <section class="bg-white border border-[#e0e3e5] rounded-xl p-3 mb-5 flex flex-wrap items-center gap-3 shadow-sm">
+            <div class="flex-1 min-w-[200px] relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#79849a] text-[18px]">search</span>
+                <input id="tenantSearch" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md py-1.5 pl-9 pr-4 text-[13px] focus:ring-1 focus:ring-primary-container outline-none" placeholder="Search by name, property, or unit..." type="text" oninput="filterTenants()"/>
+            </div>
+            <div id="tenantTabs" class="flex items-center gap-1 bg-[#f2f4f6] p-1 rounded-md">
+                <button onclick="setTenantFilter('all', this)" class="tab-btn active px-3 py-1.5 rounded bg-primary-container text-white text-[11px] font-bold uppercase tracking-wide" data-filter="all">All</button>
+                <button onclick="setTenantFilter('On-Time', this)" class="tab-btn px-3 py-1.5 rounded hover:bg-white text-secondary text-[11px] font-bold uppercase tracking-wide transition-colors" data-filter="On-Time">Active</button>
+                <button onclick="setTenantFilter('Payment Late', this)" class="tab-btn px-3 py-1.5 rounded hover:bg-white text-secondary text-[11px] font-bold uppercase tracking-wide transition-colors" data-filter="Payment Late">Late</button>
+                <button onclick="setTenantFilter('Lease Ending', this)" class="tab-btn px-3 py-1.5 rounded hover:bg-white text-secondary text-[11px] font-bold uppercase tracking-wide transition-colors" data-filter="Lease Ending">Ending Soon</button>
+            </div>
+        </section>
+
+        <!-- Tenant Table -->
+        <div class="bg-white border border-[#e8edf2] rounded-2xl shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden mb-6">
+            <!-- Column Headers -->
+            <div class="grid grid-cols-12 px-5 py-3 bg-[#f7f9fb] border-b border-[#e0e3e5] text-[10px] uppercase tracking-widest font-bold text-secondary">
+                <div class="col-span-4">Tenant & Unit</div>
+                <div class="col-span-3">Lease Term</div>
+                <div class="col-span-2">Monthly Rent</div>
+                <div class="col-span-2">Status</div>
+                <div class="col-span-1 text-right">Actions</div>
+            </div>
+            <!-- Tenant Rows -->
+            {% for tenant in tenants %}
+            <div onclick="window.location.href='/tenant/{{ tenant.id }}';" 
+                 class="tenant-row grid grid-cols-12 items-center px-5 py-3.5 border-b border-[#f2f4f6] hover:bg-[#f8fafd] cursor-pointer group transition-colors last:border-b-0"
+                 data-name="{{ tenant.name|lower }}" data-property="{{ tenant.property_name|lower }}" data-unit="{{ tenant.unit|lower }}" data-status="{{ tenant.status }}">
+                <div class="col-span-4 flex items-center gap-3">
+                    <img alt="{{ tenant.name }}" class="h-9 w-9 rounded-full object-cover flex-shrink-0 grayscale group-hover:grayscale-0 transition-all border border-[#e0e3e5]" src="{{ tenant.image_url }}"/>
+                    <div>
+                        <h4 class="font-semibold text-[13.5px] text-primary-container font-headline leading-tight">{{ tenant.name }}</h4>
+                        <p class="text-[11px] text-secondary">{{ tenant.property_name }} — {{ tenant.unit }}</p>
+                    </div>
+                </div>
+                <div class="col-span-3">
+                    <p class="text-[13px] font-semibold text-primary-container">{{ tenant.lease_start }} — {{ tenant.lease_end }}</p>
+                    <p class="text-[10px] text-[#79849a] font-medium">{{ tenant.lease_term }}</p>
+                </div>
+                <div class="col-span-2">
+                    <p class="text-[13px] font-bold text-primary-container">{{ tenant.monthly_rent | rupee }}</p>
+                    {% if tenant.payment_method and 'Overdue' in tenant.payment_method %}
+                    <p class="text-[10px] text-error font-bold uppercase">{{ tenant.payment_method }}</p>
+                    {% else %}
+                    <p class="text-[10px] text-[#79849a] font-medium italic">{{ tenant.payment_method or 'Manual Pay' }}</p>
+                    {% endif %}
+                </div>
+                <div class="col-span-2">
+                    {% if tenant.status == 'On-Time' %}
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#e8f5e9] text-[#1b5e20] border border-[#c8e6c9] text-[10px] font-bold uppercase tracking-wide">{{ tenant.status }}</span>
+                    {% elif tenant.status == 'Payment Late' %}
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#ffdad6] text-[#93000a] border border-[#ba1a1a]/20 text-[10px] font-bold uppercase tracking-wide">{{ tenant.status }}</span>
+                    {% else %}
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#fff8e1] text-[#f57f17] border border-[#ffecb3] text-[10px] font-bold uppercase tracking-wide">{{ tenant.status }}</span>
+                    {% endif %}
+                </div>
+                <div class="col-span-1 flex justify-end gap-1.5">
+                    <button
+                        data-id="{{ tenant.id }}" data-name="{{ tenant.name|escape }}" data-property-id="{{ tenant.property_id }}"
+                        data-unit="{{ tenant.unit|escape }}" data-start="{{ tenant.lease_start|escape }}" data-end="{{ tenant.lease_end|escape }}"
+                        data-term="{{ tenant.lease_term or '' }}" data-rent="{{ tenant.monthly_rent }}"
+                        data-status="{{ tenant.status|escape }}" data-method="{{ tenant.payment_method or '' }}"
+                        onclick="event.stopPropagation(); openEditTenant(this)"
+                        class="w-7 h-7 flex items-center justify-center rounded-md bg-[#f2f4f6] border border-[#e0e3e5] hover:bg-primary-container hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-[15px]">edit</span>
+                    </button>
+                    <form action="/delete_tenant/{{ tenant.id }}" method="POST" onsubmit="event.stopPropagation(); return confirm('End lease and archive tenant?')">
+                        <button type="submit" class="w-7 h-7 flex items-center justify-center rounded-md bg-[#f2f4f6] border border-[#e0e3e5] hover:bg-error hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[15px]">delete</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="py-16 text-center border-t border-[#f2f4f6]">
+                <div class="w-16 h-16 bg-[#f8fafc] shrink-0 shadow-sm border border-[#e0e3e5] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-[28px] text-[#79849a]">person_off</span>
+                </div>
+                <h3 class="text-[16px] font-bold text-primary-container font-headline mb-1">No Tenants Found</h3>
+                <p class="text-[13px] text-secondary max-w-sm mx-auto">There are currently no active leases. Click "Onboard Tenant" to add your first resident.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Summary Banner -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+            <!-- Revenue Card -->
+            <div class="bg-primary-container rounded-xl p-5 relative overflow-hidden flex flex-col shadow-sm">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#111c2d] to-[#1e3a5f] opacity-80"></div>
+                <div class="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-white/5 blur-2xl"></div>
+                <div class="relative z-10 flex-1">
+                    <div class="flex justify-between items-start mb-1">
+                        <span class="text-[10px] font-bold text-white/60 uppercase tracking-widest">Monthly Revenue</span>
+                        <span class="material-symbols-outlined text-white/40 text-[18px]">account_balance_wallet</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white tracking-tight font-headline mb-1">{{ total_monthly_rent | rupee }}</h3>
+                    <p class="text-white/60 text-[11px] leading-relaxed">Aggregate rental yield across active tenants.</p>
+                </div>
+                <div class="relative z-10 mt-4 flex gap-2">
+                    <button class="flex-1 py-1.5 rounded-lg bg-white text-primary-container font-bold text-[11px] hover:opacity-90 transition-opacity">Ledger</button>
+                    <button class="flex-1 py-1.5 rounded-lg bg-white/10 text-white font-bold text-[11px] border border-white/10 hover:bg-white/20 transition-all">Trends</button>
+                </div>
+            </div>
+            
+            <!-- Late Payments -->
+            <div class="bg-white border border-[#e0e3e5] rounded-xl p-5 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Late Payments</span>
+                        <span class="material-symbols-outlined text-error text-[18px]">notification_important</span>
+                    </div>
+                    <h5 class="text-[15px] font-bold text-primary-container font-headline mb-1">Action Required</h5>
+                    <p class="text-[11px] text-secondary leading-relaxed">Immediate action required for overdue tenants.</p>
+                </div>
+                <a class="mt-4 text-[11px] font-bold text-primary-container flex items-center gap-1 group w-fit" href="#">
+                    Send Reminders <span class="material-symbols-outlined text-[13px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Renewals -->
+            <div class="bg-[#d0e1fb] border border-[#b7c8e1] rounded-xl p-5 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] font-bold text-[#38485d] uppercase tracking-widest">Renewals Hub</span>
+                        <span class="material-symbols-outlined text-[#38485d] text-[18px]">celebration</span>
+                    </div>
+                    <h5 class="text-[15px] font-bold text-[#111c2d] font-headline mb-1">Upcoming Ends</h5>
+                    <p class="text-[11px] text-[#38485d] leading-relaxed">Monitor upcoming contract ends and renewals.</p>
+                </div>
+                <a class="mt-4 text-[11px] font-bold text-[#111c2d] flex items-center gap-1 group w-fit" href="#">
+                    Review Contracts <span class="material-symbols-outlined text-[13px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <footer class="flex justify-between items-center">
+            <p class="text-[12px] font-semibold text-secondary">Showing {{ tenants|length }} tenants</p>
+            <div class="flex items-center gap-1.5">
+                <button class="w-8 h-8 flex items-center justify-center rounded-md border border-[#e0e3e5] text-secondary hover:bg-[#f2f4f6] transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </button>
+                <button class="w-8 h-8 rounded-md bg-primary-container text-white text-[12px] font-bold shadow-sm">1</button>
+                <button class="w-8 h-8 rounded-md border border-[#e0e3e5] text-secondary text-[12px] font-medium hover:bg-[#f2f4f6] transition-colors">2</button>
+                <button class="w-8 h-8 flex items-center justify-center rounded-md border border-[#e0e3e5] text-secondary hover:bg-[#f2f4f6] transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+</main>
+
+<!-- Add Tenant Modal -->
+<dialog id="addTenantModal" class="p-6 rounded-xl shadow-2xl backdrop:bg-black/50 bg-white w-full max-w-lg">
+    <h3 class="text-[17px] font-bold text-primary-container mb-5 font-headline">Add New Tenant</h3>
+    <form method="POST" action="/add_tenant" class="space-y-3">
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Full Name</label>
+            <input type="text" name="name" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Property</label>
+                <select name="property_id" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                    {% if not properties %}
+                    <option value="" disabled selected>Add properties first</option>
+                    {% else %}
+                    {% for p in properties %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Unit</label>
+                <input type="text" name="unit" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Lease Start</label>
+                <input type="date" id="addLeaseStart" name="lease_start" required onchange="calculateLeaseEnd()" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Lease Term</label>
+                <select id="addLeaseTerm" name="lease_term" required onchange="calculateLeaseEnd()" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                    <option value="" disabled selected>Select duration</option>
+                    <option value="6 Months">6 Months</option>
+                    <option value="11 Months">11 Months</option>
+                    <option value="12 Months">1 Year</option>
+                    <option value="24 Months">2 Years</option>
+                </select>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Lease End</label>
+                <input type="date" id="addLeaseEnd" name="lease_end" required readonly class="w-full bg-[#eceef0] border border-[#e0e3e5] text-secondary rounded-md px-3 py-2 text-[13px] outline-none cursor-not-allowed">
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Monthly Rent (₹)</label>
+                <input type="number" name="monthly_rent" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Status</label>
+                <select name="status" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                    <option value="On-Time">On-Time</option>
+                    <option value="Payment Late">Payment Late</option>
+                    <option value="Lease Ending">Lease Ending</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Payment Method</label>
+                <input type="text" placeholder="e.g. Auto-pay" name="payment_method" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+        </div>
+        <div class="flex justify-end gap-3 mt-5">
+            <button type="button" onclick="document.getElementById('addTenantModal').close()" class="px-4 py-2 rounded-md text-secondary font-semibold text-[13px] hover:bg-[#f2f4f6] transition-colors">Cancel</button>
+            <button type="submit" class="bg-primary-container text-white px-5 py-2 rounded-md font-semibold text-[13px]">Add Tenant</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Edit Tenant Modal -->
+<dialog id="editTenantModal" class="p-6 rounded-xl shadow-2xl backdrop:bg-black/50 bg-white w-full max-w-lg">
+    <h3 class="text-[17px] font-bold text-primary-container mb-5 font-headline">Modify Tenant</h3>
+    <form id="editTenantForm" method="POST" class="space-y-3">
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Full Name</label>
+            <input type="text" name="name" id="editTenantName" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Property</label>
+                <select name="property_id" id="editTenantPropertyId" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                    {% for p in properties %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Unit</label>
+                <input type="text" name="unit" id="editTenantUnit" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Lease Start</label>
+                <input type="text" name="lease_start" id="editTenantLeaseStart" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Lease End</label>
+                <input type="text" name="lease_end" id="editTenantLeaseEnd" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Monthly Rent (₹)</label>
+                <input type="number" name="monthly_rent" id="editTenantMonthlyRent" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Lease Term</label>
+                <input type="text" name="lease_term" id="editTenantLeaseTerm" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Status</label>
+                <select name="status" id="editTenantStatus" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                    <option value="On-Time">On-Time</option>
+                    <option value="Payment Late">Payment Late</option>
+                    <option value="Lease Ending">Lease Ending</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Payment Method</label>
+                <input type="text" name="payment_method" id="editTenantPaymentMethod" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+        </div>
+        <div class="flex justify-end gap-3 mt-5">
+            <button type="button" onclick="document.getElementById('editTenantModal').close()" class="px-4 py-2 rounded-md text-secondary font-semibold text-[13px] hover:bg-[#f2f4f6] transition-colors">Cancel</button>
+            <button type="submit" class="bg-primary-container text-white px-5 py-2 rounded-md font-semibold text-[13px]">Update Tenant</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+let activeStatusFilter = 'all';
+
+function calculateLeaseEnd() {
+    const startDateVal = document.getElementById('addLeaseStart').value;
+    const termVal = document.getElementById('addLeaseTerm').value;
+    const endInput = document.getElementById('addLeaseEnd');
+
+    if (startDateVal && termVal) {
+        const startDate = new Date(startDateVal);
+        const months = parseInt(termVal); // parses "12 Months" to 12
+        
+        startDate.setMonth(startDate.getMonth() + months);
+        
+        const year = startDate.getFullYear();
+        const month = String(startDate.getMonth() + 1).padStart(2, '0');
+        const day = String(startDate.getDate()).padStart(2, '0');
+        
+        endInput.value = `${year}-${month}-${day}`;
+    }
+}
+
+function setTenantFilter(status, btn) {
+    activeStatusFilter = status;
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-white');
+        b.classList.add('text-secondary');
+    });
+    btn.classList.add('bg-primary-container', 'text-white');
+    btn.classList.remove('text-secondary');
+    filterTenants();
+}
+
+function filterTenants() {
+    const query = document.getElementById('tenantSearch').value.toLowerCase().trim();
+    const rows  = document.querySelectorAll('.tenant-row');
+    let visible = 0;
+
+    rows.forEach(row => {
+        const nameMatch   = !query || row.dataset.name.includes(query) || row.dataset.property.includes(query) || row.dataset.unit.includes(query);
+        const statusMatch = activeStatusFilter === 'all' || row.dataset.status === activeStatusFilter;
+        const show = nameMatch && statusMatch;
+        row.style.display = show ? '' : 'none';
+        if (show) visible++;
+    });
+}
+
+function openEditTenant(btn) {
+    const d = btn.dataset;
+    document.getElementById('editTenantName').value = d.name;
+    document.getElementById('editTenantPropertyId').value = d.propertyId;
+    document.getElementById('editTenantUnit').value = d.unit;
+    document.getElementById('editTenantLeaseStart').value = d.start;
+    document.getElementById('editTenantLeaseEnd').value = d.end;
+    document.getElementById('editTenantLeaseTerm').value = d.term;
+    document.getElementById('editTenantMonthlyRent').value = d.rent;
+    document.getElementById('editTenantStatus').value = d.status;
+    document.getElementById('editTenantPaymentMethod').value = d.method;
+    document.getElementById('editTenantForm').action = '/edit_tenant/' + d.id;
+    document.getElementById('editTenantModal').showModal();
+}
+</script>
+{% endblock %}

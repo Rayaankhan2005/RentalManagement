@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Estate Ledger{% endblock %}
+{% block content %}
+
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col py-6 w-60 border-r border-[#e8edf2] bg-white dark:bg-slate-900 z-50">
+    <div class="px-5 mb-2 flex items-center gap-3 border-b border-[#f0f4f8] pb-4">
+        <div class="rounded-xl w-9 h-9 flex items-center justify-center" style="background: linear-gradient(135deg, #111c2d 0%, #1e3a5f 100%);">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings:'FILL' 1;">architecture</span>
+        </div>
+        <div>
+            <h1 class="font-manrope text-[15px] font-bold text-[#111c2d] dark:text-white leading-tight">Estate Ledger</h1>
+            <p class="text-[9px] uppercase tracking-widest text-[#79849a] font-bold">Admin Portal</p>
+        </div>
+    </div>
+    <nav class="flex-1 px-3 space-y-0.5 mt-2">
+        <a href="/dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[#111c2d] text-white font-semibold text-[13px] shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="font-manrope text-[13px]">Dashboard</span>
+        </a>
+        <a href="/properties" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <span class="font-manrope text-[13px]">Properties</span>
+        </a>
+        <a href="/tenants" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span class="font-manrope text-[13px]">Tenants</span>
+        </a>
+        <a href="/financials" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="font-manrope text-[13px]">Revenue</span>
+        </a>
+        <a href="/maintenance" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <span class="font-manrope text-[13px]">Maintenance</span>
+        </a>
+        <a href="/settings" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span class="font-manrope text-[13px]">Settings</span>
+        </a>
+        <a href="/applications" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium"><span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-manrope text-[13px]">Applications</span></a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/admin/users">
+            <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+            <span class="font-manrope text-[13px]">Users</span>
+        </a>
+    </nav>
+    <div class="px-4 mt-auto border-t border-[#f0f4f8] pt-3 space-y-1">
+        <a href="/properties" class="w-full flex items-center justify-center gap-2 py-2.5 bg-[#111c2d] text-white rounded-xl font-bold text-[13px] hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            Add Property
+        </a>
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#ba1a1a]/80 hover:bg-red-50/60 hover:text-[#ba1a1a] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="font-manrope text-[13px]">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Top Header -->
+<header class="fixed top-0 right-0 left-60 h-14 flex items-center justify-end px-8 z-40 bg-white/95 backdrop-blur-md border-b border-[#e8edf2]">
+    <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1">
+            <button class="relative p-1.5 text-secondary hover:bg-[#eceef0] rounded-md transition-colors">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-error rounded-full border border-surface"></span>
+            </button>
+            <button class="p-1.5 text-secondary hover:bg-[#eceef0] rounded-md transition-colors">
+                <span class="material-symbols-outlined text-[20px]">mail</span>
+            </button>
+        </div>
+        <div class="h-5 w-px bg-[#e0e3e5]"></div>
+        <div class="flex items-center gap-2.5">
+            <div class="text-right hidden sm:block">
+                <p class="text-[13px] font-bold text-primary-container leading-tight">{{ session.get('name', 'Admin') }}</p>
+                <p class="text-[10px] text-secondary font-medium">{{ session.get('role', 'Admin') }}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-[#eceef0] border border-[#e0e3e5] flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary text-[18px]">person</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="ml-60 pt-20 px-6 sm:px-8 pb-12 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Page Header -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <p class="text-[11px] text-[#79849a] flex items-center gap-1 mb-1"><span class="material-symbols-outlined text-[13px]">home</span> Admin <span class="material-symbols-outlined text-[12px]">chevron_right</span> Dashboard</p>
+                <h2 class="text-[28px] font-extrabold text-primary-container tracking-tight font-headline">Performance Metrics</h2>
+            </div>
+            <!-- Period Toggle -->
+            <div class="flex items-center p-1 bg-white border border-[#e0e3e5] rounded-lg shadow-sm self-start sm:self-auto">
+                <a href="/dashboard?period=month" class="px-3 py-1.5 rounded-md text-[12px] font-semibold transition-colors {{ 'bg-primary-container text-white' if period == 'month' else 'text-secondary hover:bg-[#f8fafd]' }}">Month</a>
+                <a href="/dashboard?period=quarter" class="px-3 py-1.5 rounded-md text-[12px] font-semibold transition-colors {{ 'bg-primary-container text-white' if period == 'quarter' else 'text-secondary hover:bg-[#f8fafd]' }}">Quarter</a>
+                <a href="/dashboard?period=year" class="px-3 py-1.5 rounded-md text-[12px] font-semibold transition-colors {{ 'bg-primary-container text-white' if period == 'year' else 'text-secondary hover:bg-[#f8fafd]' }}">Year</a>
+                <a href="/dashboard?period=all" class="px-3 py-1.5 rounded-md text-[12px] font-semibold transition-colors {{ 'bg-primary-container text-white' if period == 'all' else 'text-secondary hover:bg-[#f8fafd]' }}">All Time</a>
+            </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
+
+            <!-- Revenue Card (dark, 5 cols) -->
+            <div class="md:col-span-5 rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden shadow-sm min-h-[140px]"
+                 style="background: linear-gradient(135deg, #0d1829 0%, #111c2d 55%, #162844 100%);">
+                <div class="absolute -right-6 -bottom-6 w-36 h-36 rounded-full bg-white/5 blur-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-[18px]">payments</span>
+                        </div>
+                        <span class="bg-white/10 text-white text-[10px] px-2 py-0.5 rounded-full font-semibold border border-white/10">Real-time</span>
+                    </div>
+                    <p class="text-white/60 text-[11px] font-medium mb-1">Monthly Revenue</p>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white font-headline tracking-tight">{{ total_revenue | rupee }}</h3>
+                </div>
+                <p class="relative z-10 text-[11px] text-white/40 mt-4 pt-3 border-t border-white/10 leading-relaxed">
+                    Revenue tracking across all active properties and tenants.
+                </p>
+            </div>
+
+            <!-- Right KPIs (7 cols, 2x2 grid) -->
+            <div class="md:col-span-7 grid grid-cols-2 gap-4">
+                <!-- Total Properties -->
+                <div class="bg-white rounded-2xl p-4 border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-[#f2f4f6] flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[18px] text-[#54647a]">domain</span>
+                        </div>
+                        <p class="text-secondary text-[12px] font-semibold">Total Properties</p>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <h4 class="text-2xl font-bold text-primary-container font-headline">{{ total_properties }}</h4>
+                        <span class="text-secondary text-[12px] font-medium">units</span>
+                    </div>
+                </div>
+                <!-- Active Tenants -->
+                <div class="bg-white rounded-2xl p-4 border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-[#f2f4f6] flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[18px] text-[#54647a]">group</span>
+                        </div>
+                        <p class="text-secondary text-[12px] font-semibold">Active Tenants</p>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <h4 class="text-2xl font-bold text-primary-container font-headline">{{ total_tenants }}</h4>
+                        <span class="text-secondary text-[12px] font-medium">active</span>
+                    </div>
+                </div>
+                <!-- Occupancy Rate (full width) -->
+                <div class="col-span-2 bg-white rounded-2xl p-4 border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] hover:shadow-md transition-shadow flex items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <div class="w-8 h-8 rounded-lg bg-[#fdf2e3] flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px] text-[#98805d]">analytics</span>
+                            </div>
+                            <p class="text-secondary text-[12px] font-semibold">Occupancy Rate</p>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <h4 class="text-2xl font-bold text-primary-container font-headline">{{ occupancy_rate or 0 }}%</h4>
+                            <span class="text-secondary text-[12px] font-medium">of units filled</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 w-32 xl:w-48">
+                        <div class="h-2 bg-[#eceef0] rounded-full overflow-hidden">
+                            <div class="h-full bg-primary-container rounded-full w-[{{ occupancy_rate or 0 }}%]"></div>
+                        </div>
+                        <p class="text-[10px] text-secondary mt-1 text-right">{{ total_tenants }} / {{ total_units }} units</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lease Expiry Warning Banner -->
+        {% if expiring_leases %}
+        <div class="mb-6 bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-amber-600 text-[22px] flex-shrink-0 mt-0.5" style="font-variation-settings:'FILL' 1;">warning</span>
+                <div class="flex-1 min-w-0">
+                    <p class="text-[13px] font-bold text-amber-800">{{ expiring_leases | length }} lease{{ 's' if expiring_leases | length > 1 else '' }} expiring within 30 days</p>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        {% for lease in expiring_leases %}
+                        <span class="inline-flex items-center gap-1 bg-white border border-amber-200 rounded-full px-2.5 py-1 text-[11px] font-semibold text-amber-800">
+                            <span class="material-symbols-outlined text-[13px]">person</span>
+                            {{ lease.name }} — {{ lease.property_name or 'Unknown' }} {{ lease.unit or '' }} &nbsp;·&nbsp; ends {{ lease.lease_end }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <a href="/tenants" class="flex-shrink-0 text-[11px] font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-2 whitespace-nowrap">View Tenants</a>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Bottom Grid: Properties Table + Activity Feed -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- Top Properties Table (2 cols) -->
+            <section class="lg:col-span-2">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-[14px] font-bold text-primary-container font-headline">Top Performing Properties</h3>
+                    <a href="/properties" class="text-secondary hover:text-primary-container text-[12px] font-semibold flex items-center gap-1 transition-colors group">
+                        View All <span class="material-symbols-outlined text-[15px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="bg-white rounded-2xl border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden">
+                    <!-- Table col headers -->
+                    <div class="grid grid-cols-12 px-5 py-3 bg-[#f7f9fb] border-b border-[#e0e3e5] text-[10px] uppercase tracking-widest font-bold text-secondary">
+                        <div class="col-span-5">Property</div>
+                        <div class="col-span-2">Units</div>
+                        <div class="col-span-3">Mo. Income</div>
+                        <div class="col-span-2">Status</div>
+                    </div>
+                    <div class="divide-y divide-[#f2f4f6]">
+                        {% for prop in properties %}
+                        <div class="grid grid-cols-12 items-center px-5 py-3 hover:bg-[#f8fafd] transition-colors">
+                            <div class="col-span-5 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-md overflow-hidden bg-[#eceef0] flex-shrink-0 border border-[#e0e3e5]">
+                                    <img alt="{{ prop.name }}" class="w-full h-full object-cover" src="{{ prop.image_url }}"/>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[13px] font-semibold text-primary-container truncate">{{ prop.name }}</p>
+                                    <a href="https://www.google.com/maps/search/?api=1&query={{ prop.address | urlencode }}" target="_blank"
+                                        class="text-[10px] text-[#79849a] hover:text-[#111c2d] truncate max-w-[120px] inline-block transition-colors">
+                                        {{ prop.address }}
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-[13px] font-medium text-primary-container">{{ prop.units }}</p>
+                            </div>
+                            <div class="col-span-3">
+                                <p class="text-[13px] font-semibold text-primary-container">{{ prop.monthly_income | rupee }}</p>
+                            </div>
+                            <div class="col-span-2">
+                                {% if prop.status == 'Full Occupancy' or prop.status == 'Fully Leased' %}
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide bg-[#e8f5e9] text-[#1b5e20] border border-[#c8e6c9]">Full</span>
+                                {% elif 'Vacanc' in prop.status %}
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide bg-[#fff8e1] text-[#f57f17] border border-[#ffecb3]">Vacant</span>
+                                {% else %}
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide bg-[#fce4ec] text-[#880e4f] border border-[#f48fb1]/30">{{ prop.status }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="px-5 py-12 text-center text-secondary text-[13px]">
+                            <span class="material-symbols-outlined text-[32px] text-[#c6c6cd] block mb-2">apartment</span>
+                            <p>No properties added yet. Head to the Properties tab to create your first portfolio asset.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="px-5 py-3 border-t border-[#f2f4f6] bg-[#f7f9fb]">
+                        <a href="/properties" class="text-[12px] font-semibold text-secondary hover:text-primary-container transition-colors flex items-center gap-1">
+                            View full portfolio <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity (1 col) -->
+            <section class="col-span-1">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-[14px] font-bold text-primary-container font-headline">Recent Activity</h3>
+                    <a href="/financials" class="text-[12px] font-semibold text-secondary hover:text-primary-container transition-colors">View all</a>
+                </div>
+                <div class="bg-white border border-[#e8edf2] rounded-2xl shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden">
+                    <div class="divide-y divide-[#f2f4f6]">
+                        {% for act in activities %}
+                        <div class="flex gap-3 px-4 py-3 hover:bg-[#f8fafd] transition-colors">
+                            {% if act.type == 'payment' %}
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#f0f4f8] flex items-center justify-center border border-[#e0e3e5]">
+                                <span class="material-symbols-outlined text-[15px] text-[#111c2d]">payments</span>
+                            </div>
+                            {% elif act.type == 'lease' %}
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#f0f4f8] flex items-center justify-center border border-[#e0e3e5]">
+                                <span class="material-symbols-outlined text-[15px] text-[#54647a]">edit_note</span>
+                            </div>
+                            {% else %}
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#fff5f5] flex items-center justify-center border border-[#ffe0e0]">
+                                <span class="material-symbols-outlined text-[15px] text-[#ba1a1a]">construction</span>
+                            </div>
+                            {% endif %}
+                            <div class="flex-1 min-w-0">
+                                <p class="text-[12.5px] font-semibold text-primary-container truncate">{{ act.title }}</p>
+                                <p class="text-[11px] text-secondary truncate">{{ act.subtitle }}</p>
+                                <div class="flex items-center gap-2 mt-1">
+                                    {% if act.type == 'payment' %}
+                                    <span class="text-[11px] font-bold text-[#1b5e20]">{{ act.amount | rupee }}</span>
+                                    {% elif act.type == 'maintenance' %}
+                                    <span class="text-[11px] font-semibold text-error">{{ act.status }}</span>
+                                    {% else %}
+                                    <span class="text-[11px] font-semibold text-secondary">{{ act.status }}</span>
+                                    {% endif %}
+                                    <span class="w-1 h-1 bg-[#c6c6cd] rounded-full"></span>
+                                    <span class="text-[10px] text-[#79849a]">{{ act.time_ago }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="px-5 py-12 text-center text-secondary text-[13px]">
+                            <span class="material-symbols-outlined text-[32px] text-[#c6c6cd] block mb-2">notifications_off</span>
+                            <p>No recent activity. Audit logs and events will appear here once generated.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="px-4 py-3 border-t border-[#f2f4f6] bg-[#f7f9fb]">
+                        <button class="w-full py-2 rounded-lg border border-[#e0e3e5] text-secondary text-[12px] font-bold hover:bg-white transition-colors">
+                            View Full Audit Log
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

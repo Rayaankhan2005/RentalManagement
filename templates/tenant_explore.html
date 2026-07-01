@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estate Ledger | Property Marketplace</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#271901",
+                        "on-surface-variant": "#45464d",
+                        "inverse-primary": "#bcc7de",
+                        "surface-dim": "#d8dadc",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#79849a",
+                        "on-error": "#ffffff",
+                        "primary": "#000000",
+                        "secondary-fixed": "#d3e4fe",
+                        "tertiary-container": "#271901",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "outline": "#76777d",
+                        "on-primary-fixed": "#111c2d",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-container": "#98805d",
+                        "secondary": "#505f76",
+                        "tertiary": "#000000",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed-dim": "#bcc7de",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-container-low": "#f2f4f6",
+                        "background": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "primary-container": "#111c2d",
+                        "secondary-container": "#d0e1fb",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2d3133",
+                        "surface": "#f7f9fb",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#0b1c30",
+                        "primary-fixed": "#d8e3fb",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "surface-tint": "#545f73",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-container": "#54647a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-tertiary": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 bg-[#f7f9fb] dark:bg-slate-900 border-none">
+<div class="flex justify-between items-center px-8 py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#111c2d] dark:text-slate-100 tracking-tighter">Estate Ledger</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-manrope font-bold tracking-tight text-[#111c2d] dark:text-white border-b-2 border-[#111c2d] dark:border-white pb-1" href="/explore">Marketplace</a>
+    </nav>
+</div>
+<div class="flex items-center gap-4">
+<a href="/logout" class="material-symbols-outlined text-[#111c2d] hover:text-error transition-colors">logout</a>
+<img alt="Manager Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant/20" src="https://ui-avatars.com/api/?name={{ session['name'] }}"/>
+</div>
+</div>
+<div class="bg-[#f2f4f6] dark:bg-slate-800 h-[1px] w-full"></div>
+</header>
+<main class="max-w-[1440px] mx-auto px-8 py-10">
+{% with messages = get_flashed_messages(category_filter=["success"]) %}
+    {% if messages %}
+    <div style="background: #d4edda; color: #155724; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+        {{ messages[0] }}
+    </div>
+    {% endif %}
+{% endwith %}
+<!-- Hero + Search -->
+<section class="mb-10">
+    <h1 class="text-4xl font-extrabold text-primary-container tracking-tighter mb-2">
+        Find Your Next Home
+    </h1>
+    <p class="text-secondary text-[15px] mb-7">Browse all available properties — apply with one click.</p>
+
+    <!-- Search bar -->
+    <div class="flex items-center gap-3">
+        <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+            <input id="searchInput" type="text" placeholder="Search by name or address…"
+                class="w-full pl-10 pr-4 py-3 bg-white border border-[#e0e3e5] rounded-xl text-[14px] focus:outline-none focus:border-[#111c2d] focus:ring-2 focus:ring-[#111c2d]/10 transition-all"
+                oninput="filterProperties()"/>
+        </div>
+        <select id="statusFilter" onchange="filterProperties()"
+            class="px-4 py-3 bg-white border border-[#e0e3e5] rounded-xl text-[14px] text-[#505f76] focus:outline-none focus:border-[#111c2d] transition-all">
+            <option value="all">All Properties</option>
+            <option value="vacant">Available Only</option>
+        </select>
+        <span id="countBadge" class="text-[13px] font-semibold text-[#505f76] whitespace-nowrap">
+            {{ properties|length }} listing{{ 's' if properties|length != 1 else '' }}
+        </span>
+    </div>
+</section>
+
+<!-- Property Grid -->
+<section class="mb-16">
+    {% if properties %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="propertyGrid">
+        {% for prop in properties %}
+        {% set is_vacant = prop.status == 'vacant' %}
+        <div class="property-card group bg-white rounded-xl overflow-hidden border border-[#e0e3e5] shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+             data-name="{{ prop.name | lower }}"
+             data-address="{{ prop.address | lower }}"
+             data-status="{{ prop.status }}">
+
+            <!-- Image -->
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#eceef0]">
+                <img alt="{{ prop.name }}"
+                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 {{ 'grayscale opacity-60' if not is_vacant else '' }}"
+                     src="{{ prop.image_url or 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop' }}"
+                     onerror="this.src='https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop'"/>
+                <!-- Status badge -->
+                <div class="absolute top-3 left-3">
+                    {% if is_vacant %}
+                    <span class="inline-flex items-center gap-1 bg-green-500 text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span> Available
+                    </span>
+                    {% else %}
+                    <span class="inline-flex items-center gap-1 bg-[#505f76] text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/60 inline-block"></span> Occupied
+                    </span>
+                    {% endif %}
+                </div>
+                <!-- Units badge -->
+                <div class="absolute top-3 right-3">
+                    <span class="bg-black/40 backdrop-blur-sm text-white px-2 py-0.5 rounded-md text-[10px] font-semibold">
+                        {{ prop.units }} unit{{ 's' if prop.units != 1 else '' }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div class="p-5">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                    <h3 class="text-[15px] font-bold text-[#111c2d] leading-tight truncate">{{ prop.name }}</h3>
+                    <span class="text-[15px] font-extrabold text-[#111c2d] whitespace-nowrap" style="font-family:Manrope,sans-serif;">
+                        ₹{{ "{:,.0f}".format(prop.monthly_income) }}<span class="text-[11px] font-normal text-[#505f76]">/mo</span>
+                    </span>
+                </div>
+                <p class="text-[12px] text-[#505f76] flex items-center gap-1 mb-4">
+                    <span class="material-symbols-outlined text-[14px]">location_on</span>
+                    {{ prop.address }}
+                </p>
+                {% if is_vacant %}
+                <a href="/apply/{{ prop.id }}"
+                   class="flex items-center justify-center gap-1.5 w-full py-2.5 bg-[#111c2d] text-white rounded-lg text-[13px] font-bold hover:opacity-90 transition-opacity">
+                    <span class="material-symbols-outlined text-[15px]">assignment</span>
+                    Apply to Rent
+                </a>
+                {% else %}
+                <button disabled
+                    class="flex items-center justify-center gap-1.5 w-full py-2.5 bg-[#eceef0] text-[#aab0bc] rounded-lg text-[13px] font-bold cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[15px]">do_not_disturb</span>
+                    Currently Occupied
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- No results message (shown by JS) -->
+    <div id="noResults" class="hidden text-center py-16">
+        <span class="material-symbols-outlined text-[48px] text-[#c6c6cd] block mb-3">search_off</span>
+        <p class="text-[15px] font-semibold text-[#111c2d] mb-1">No properties match your search</p>
+        <p class="text-[13px] text-[#505f76]">Try a different name or address.</p>
+    </div>
+
+    {% else %}
+    <div class="text-center py-20">
+        <span class="material-symbols-outlined text-[56px] text-[#c6c6cd] block mb-4">domain_disabled</span>
+        <h3 class="text-[18px] font-bold text-[#111c2d] mb-2">No properties listed yet</h3>
+        <p class="text-[14px] text-[#505f76]">Check back soon — listings will appear here once added by the admin.</p>
+    </div>
+    {% endif %}
+</section>
+
+<script>
+function filterProperties() {
+    var q      = document.getElementById('searchInput').value.toLowerCase().trim();
+    var status = document.getElementById('statusFilter').value;
+    var cards  = document.querySelectorAll('.property-card');
+    var shown  = 0;
+
+    cards.forEach(function(card) {
+        var name    = card.dataset.name || '';
+        var address = card.dataset.address || '';
+        var st      = card.dataset.status || '';
+
+        var matchSearch = !q || name.includes(q) || address.includes(q);
+        var matchStatus = status === 'all' || st === status;
+
+        if (matchSearch && matchStatus) {
+            card.style.display = '';
+            shown++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    document.getElementById('countBadge').textContent = shown + ' listing' + (shown !== 1 ? 's' : '');
+    var noResults = document.getElementById('noResults');
+    if (noResults) noResults.classList.toggle('hidden', shown > 0);
+}
+</script>
+</main>
+</body></html>

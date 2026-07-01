@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Estate Ledger - Project Presentation</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/simple.min.css">
+
+    <!-- Theme customization for professional Blue & White template -->
+    <style>
+        :root {
+            --r-background-color: #f8fafc;
+            --r-main-font: 'Arial', sans-serif;
+            --r-main-font-size: 16px;
+            --r-main-color: #1e293b;
+            --r-heading-font: 'Arial', sans-serif;
+            --r-heading-color: #0f2043;
+            --r-link-color: #3b82f6;
+            --r-link-color-hover: #1d4ed8;
+            
+            /* Custom palette colors */
+            --navy: #0f2043;
+            --blue-accent: #3b82f6;
+            --dark-text: #1e293b;
+            --muted-text: #64748b;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+            --light-red: #ef4444;
+            --success-green: #107c41;
+        }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-weight: 700;
+            text-transform: none;
+        }
+
+        /* Slide layout styles */
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+
+        .header-section {
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            position: relative;
+        }
+        
+        .header-section::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background-color: var(--blue-accent);
+        }
+
+        .category-lbl {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--blue-accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 2px;
+        }
+
+        .slide-title {
+            font-size: 32px !important;
+            margin: 0 !important;
+            color: var(--navy) !important;
+        }
+
+        .footer-section {
+            position: absolute;
+            bottom: 20px;
+            left: 40px;
+            right: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--muted-text);
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+
+        /* Card designs */
+        .card-grid-2x2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .card-grid-3x1 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .slide-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            position: relative;
+        }
+
+        .slide-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background-color: var(--blue-accent);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .slide-card.danger::before {
+            background-color: var(--light-red);
+        }
+
+        .card-title {
+            font-size: 18px !important;
+            color: var(--navy) !important;
+            margin-top: 0 !important;
+            margin-bottom: 8px !important;
+            font-weight: 700;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--dark-text);
+            margin: 0;
+        }
+
+        .card-desc ul {
+            padding-left: 15px;
+            margin: 8px 0 0 0;
+        }
+
+        .card-desc li {
+            font-size: 12px;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        /* Horizontal row cards */
+        .row-card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .row-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--blue-accent);
+            border-radius: 6px;
+            padding: 12px 20px;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .row-card-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .row-card-desc {
+            font-size: 12.5px;
+            color: var(--dark-text);
+        }
+
+        /* Columns */
+        .col-layout-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 10px;
+        }
+
+        /* Tables styling */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        }
+
+        .styled-table th {
+            background-color: var(--navy);
+            color: var(--white);
+            font-weight: bold;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+
+        .styled-table td {
+            background-color: var(--white);
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            color: var(--dark-text);
+        }
+
+        .styled-table tr:nth-child(even) td {
+            background-color: #f1f5f9;
+        }
+
+        .pass-tag {
+            background-color: var(--success-green);
+            color: var(--white);
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        /* SVG flow and diagrams styling */
+        .svg-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .svg-label {
+            font-size: 11px;
+            font-weight: bold;
+            fill: var(--dark-text);
+        }
+
+        .svg-title {
+            font-size: 12px;
+            font-weight: bold;
+            fill: var(--navy);
+        }
+
+        .svg-subtext {
+            font-size: 9px;
+            fill: var(--muted-text);
+        }
+
+        /* Back-to-App link button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--navy);
+            color: var(--white) !important;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+            transition: background 0.3s;
+            border: 1px solid var(--blue-accent);
+        }
+
+        .back-btn:hover {
+            background-color: var(--blue-accent);
+        }
+
+        /* Slide specific edits */
+        .reveal .slides section {
+            height: 100%;
+        }
+
+        .index-list {
+            display: flex;
+            width: 100%;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .index-col {
+            flex: 1;
+        }
+
+        .index-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .index-col li {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--dark-text);
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid var(--blue-accent);
+        }
+
+        .title-left-side {
+            background-color: var(--navy);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 40px;
+            box-sizing: border-box;
+            color: var(--white);
+            border-right: 8px solid var(--blue-accent);
+        }
+
+        .title-right-side {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 60px;
+            box-sizing: border-box;
+        }
+        
+        .placeholder-box {
+            background-color: var(--navy);
+            border: 2px dashed var(--blue-accent);
+            border-radius: 6px;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            text-align: center;
+            height: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Slide 1: Title Slide (Custom Widescreen Split Layout) -->
+            <section style="padding: 0; margin: 0; height: 100%;">
+                <div style="display: grid; grid-template-columns: 4fr 7fr; height: 100%;">
+                    <div class="title-left-side">
+                        <div style="font-size: 20px; font-weight: bold; color: var(--blue-accent); letter-spacing: 1px; margin-bottom: 15px;">BCA FINAL YEAR PROJECT</div>
+                        <h2 style="color: var(--white); font-size: 32px; line-height: 1.2; margin: 0 0 30px 0;">ESTATE LEDGER</h2>
+                        <div style="font-size: 14px; color: #94a3b8; line-height: 1.6;">
+                            Academic Year: 2025 - 2026<br>
+                            Centralized Property & lease System
+                        </div>
+                    </div>
+                    <div class="title-right-side">
+                        <h1 style="font-size: 44px; color: var(--navy); margin: 0 0 10px 0;">ESTATE LEDGER</h1>
+                        <h3 style="font-size: 20px; color: var(--dark-text); font-weight: 500; margin: 0 0 40px 0;">Smart Property and Lease Administration Platform</h3>
+                        
+                        <div style="background: var(--white); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); border-top: 4px solid var(--blue-accent);">
+                            <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px;">
+                                <div>
+                                    <div style="font-size: 11px; font-weight: bold; color: var(--blue-accent); text-transform: uppercase; margin-bottom: 4px;">Presented By:</div>
+                                    <div style="font-size: 14px; font-weight: bold; color: var(--navy);">Student Name</div>
+                                    <div style="font-size: 12px; color: var(--muted-text);">USN: 1KA23BCA001</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 11px; font-weight: bold; color: var(--blue-accent); text-transform: uppercase; margin-bottom: 4px;">Project Guide:</div>
+                                    <div style="font-size: 14px; font-weight: bold; color: var(--navy);">Guide Name</div>
+                                    <div style="font-size: 12px; color: var(--muted-text);">Asst. Professor, Dept. of Computer Applications</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Index -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">Agenda</div>
+                        <h2 class="slide-title">Table of Contents</h2>
+                    </div>
+                    
+                    <div class="index-list">
+                        <div class="index-col">
+                            <ul>
+                                <li>01. Introduction & Overview</li>
+                                <li>02. Existing System & Drawbacks</li>
+                                <li>03. Proposed System Solution</li>
+                                <li>04. Project Objectives & Scope</li>
+                                <li>05. Technologies & Tool Stack</li>
+                                <li>06. System Architecture</li>
+                                <li>07. Core Application Modules</li>
+                                <li>08. Database Design & Schema</li>
+                                <li>09. Normalization Practices (3NF)</li>
+                            </ul>
+                        </div>
+                        <div class="index-col">
+                            <ul>
+                                <li>10. System Workflows</li>
+                                <li>11. Process Logic Deep-Dive</li>
+                                <li>12. Implementation Strategy</li>
+                                <li>13. Screen Layout Showcase</li>
+                                <li>14. Testing & Validation</li>
+                                <li>15. Advantages & Benefits</li>
+                                <li>16. Current Limitations</li>
+                                <li>17. Future Scope & Enhancements</li>
+                                <li>18. Project Conclusion & Takeaways</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Table of Contents</span>
+                        <span>2 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Introduction -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">01. Introduction</div>
+                        <h2 class="slide-title">Project Overview & Background</h2>
+                    </div>
+                    
+                    <div class="card-grid-2x2">
+                        <div class="slide-card">
+                            <h4 class="card-title">Project Overview</h4>
+                            <p class="card-desc">Estate Ledger is a web-based property and lease administration hub. It creates a unified digital workspace connecting landlords, property managers, and tenants inside a single relational database environment.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Problem Statement</h4>
+                            <p class="card-desc">Independent landlords and mid-sized agencies rely heavily on paper records, manual ledger calculations, and disjointed communication routes. This leads to information silos, high resolve latency, and revenue loss.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Need for the Project</h4>
+                            <p class="card-desc">Transitioning manual paperwork and basic Excel spreadsheets into a dynamic, responsive digital interface guarantees automated record synchronization, ledger transparency, and swift ticketing tracking.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Core Focus Areas</h4>
+                            <p class="card-desc">Standardizes building inventories, automates tenant onboarding to vacancy state mutations, manages manual rent payments ledger, and tracks maintenance tickets under role-segregated gates.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Introduction</span>
+                        <span>3 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Existing System -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">02. Existing System</div>
+                        <h2 class="slide-title">Traditional Management Drawbacks</h2>
+                    </div>
+                    
+                    <div class="col-layout-2">
+                        <div class="slide-card">
+                            <h4 class="card-title">Traditional System Workflows</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Physical Records:</strong> Lease contracts and identification files stored in metal cabinets, slowing down retrieval.</li>
+                                    <li><strong>Offline Ledgers:</strong> Monthly payments recorded in Excel files, requiring manual bank cross-referencing.</li>
+                                    <li><strong>Fragmented Communication:</strong> Repair requests received via phone calls, WhatsApp messages, or emails.</li>
+                                    <li><strong>Manual Triggers:</strong> Landlords must remember lease expiry dates, relying on calendars to send alerts.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="slide-card danger">
+                            <h4 class="card-title" style="color: var(--light-red) !important;">Inherent Drawbacks & Risks</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Data Redundancy & Damage:</strong> Physical paperwork is vulnerable to physical hazards. Spreadsheets are prone to file corruption.</li>
+                                    <li><strong>High Error Propensity:</strong> Manual inputs risk errors when computing occupancy ratios or late fees.</li>
+                                    <li><strong>Lack of Historical proof:</strong> Tenants do not have a transparent, read-only proof feed of past rental records.</li>
+                                    <li><strong>Maintenance Slip-Ups:</strong> Ticket requests are easily forgotten, leading to building degradation.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Existing System</span>
+                        <span>4 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Proposed System -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">03. Proposed System</div>
+                        <h2 class="slide-title">The Proposed Solution Architecture</h2>
+                    </div>
+                    
+                    <div class="card-grid-3x1">
+                        <div class="slide-card">
+                            <h4 class="card-title">Central Database</h4>
+                            <p class="card-desc">Consolidates all database tables into a single, light-weight SQLite3 database file. Resolves data fragmentation and secures structural files in one location, acting as the ultimate source of truth.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Role-Based Portals</h4>
+                            <p class="card-desc">Splits the system interface:
+                            <br><strong>Admin Portal:</strong> Grants complete property CRUD, payment logging, and ticket updates.
+                            <br><strong>Tenant Portal:</strong> View lease data, payment feed, and submit maintenance tickets.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Automation Gates</h4>
+                            <p class="card-desc">Integrates automatic status updates: assigning a tenant to a unit mutates property status to 'occupied' in the database. Deleting the lease cascades status back to 'vacant'.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Proposed System</span>
+                        <span>5 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Objectives -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">04. Project Objectives</div>
+                        <h2 class="slide-title">Scope & Expected Outcomes</h2>
+                    </div>
+                    
+                    <div class="col-layout-2">
+                        <div class="slide-card">
+                            <h4 class="card-title">Core Goals</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Lightweight UI:</strong> Build an interactive, responsive dashboard requiring minimal technical training.</li>
+                                    <li><strong>Autonomous State Mutations:</strong> Remove manual property status corrections when onboarding/offboarding tenants.</li>
+                                    <li><strong>Transparent Audit Trails:</strong> Ensure both parties can view immutable financial and maintenance ticket histories.</li>
+                                    <li><strong>Organized Queues:</strong> Establish prioritized triaging lines for building repairs.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Scope Boundaries</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Property CRUD:</strong> Admin dashboard allows full address, unit, and image management.</li>
+                                    <li><strong>Secure Access Gates:</strong> Route decoration checks cookies on every request, blocking unauthorized role entries.</li>
+                                    <li><strong>Jinja-Tailwind Rendering:</strong> Rapid client-side loading times using clean utility classes and server rendering.</li>
+                                    <li><strong>Report Feeds:</strong> Live occupancy rates, gross revenue calculations, and expiring lease alerts.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Objectives</span>
+                        <span>6 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Technologies Used -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">05. Technology Stack</div>
+                        <h2 class="slide-title">System Tools & Frameworks</h2>
+                    </div>
+                    
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>STACK LEVEL</th>
+                                <th>TECHNOLOGY CHOSEN</th>
+                                <th>PURPOSE & REASONING</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Programming Language</strong></td>
+                                <td>Python 3.10 / 3.14</td>
+                                <td>Renowned readability, rapid development, and rich scripting libraries.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Backend Framework</strong></td>
+                                <td>Flask (WSGI Micro-framework)</td>
+                                <td>Lightweight routing, modular controllers, avoiding enterprise bloat.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Database Engine</strong></td>
+                                <td>SQLite3 (Relational Database)</td>
+                                <td>Zero configuration local database file, perfect for prototypes.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>View Layer Styles</strong></td>
+                                <td>Tailwind CSS (Utility-First CDN)</td>
+                                <td>Accelerates layout building, enforces absolute visual design system.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dynamic Templates</strong></td>
+                                <td>Jinja2 (Flask Built-in)</td>
+                                <td>Embeds dynamic Python logic loops directly inside standard HTML.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Security & Auth</strong></td>
+                                <td>Werkzeug Security Middleware</td>
+                                <td>Handles PBKDF2-HMAC-SHA256 password hashing and role validations.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dev Environment</strong></td>
+                                <td>Git, GitHub, VS Code</td>
+                                <td>Tracks codebase iterations, backups repositories, and code editing.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Technologies Used</span>
+                        <span>7 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: System Architecture -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">06. System Architecture</div>
+                        <h2 class="slide-title">Three-Tier MVC Architecture Model</h2>
+                    </div>
+                    
+                    <div class="svg-container">
+                        <svg width="850" height="280" viewBox="0 0 850 280">
+                            <!-- Client Layer -->
+                            <rect x="20" y="50" width="180" height="180" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+                            <text x="110" y="80" text-anchor="middle" class="svg-title">Client Layer</text>
+                            <text x="35" y="120" class="svg-label">• Admin Dashboard</text>
+                            <text x="35" y="150" class="svg-label">• Tenant Dashboard</text>
+                            <text x="35" y="180" class="svg-label">• Web Browsers</text>
+                            <text x="110" y="215" text-anchor="middle" class="svg-subtext">Sends HTTPS Requests</text>
+
+                            <!-- Arrow 1 -->
+                            <path d="M 210 140 L 270 140" stroke="#3b82f6" stroke-width="3" fill="none"/>
+                            <polygon points="275,140 265,135 265,145" fill="#3b82f6"/>
+                            <text x="242" y="130" text-anchor="middle" class="svg-subtext">GET / POST</text>
+
+                            <!-- Server Controller -->
+                            <rect x="290" y="20" width="270" height="240" rx="6" fill="#0f2043" stroke="#0f2043" stroke-width="1"/>
+                            <text x="425" y="50" text-anchor="middle" class="svg-title" fill="#ffffff">Flask Controller (app.py)</text>
+                            <text x="310" y="90" class="svg-label" fill="#ffffff">• Routing Map decorators (@app.route)</text>
+                            <text x="310" y="120" class="svg-label" fill="#ffffff">• Auth Middleware Gates (@login_required)</text>
+                            <text x="310" y="150" class="svg-label" fill="#ffffff">• Role Constraint Checks</text>
+                            <text x="310" y="180" class="svg-label" fill="#ffffff">• Werkzeug Crypto Pass hashing</text>
+                            <text x="310" y="210" class="svg-label" fill="#ffffff">• Jinja2 Dynamic DOM Hydration</text>
+
+                            <!-- Arrow 2 -->
+                            <path d="M 570 140 L 630 140" stroke="#3b82f6" stroke-width="3" fill="none"/>
+                            <polygon points="635,140 625,135 625,145" fill="#3b82f6"/>
+                            <text x="602" y="130" text-anchor="middle" class="svg-subtext">SQL Query</text>
+
+                            <!-- Database Layer -->
+                            <rect x="650" y="50" width="180" height="180" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+                            <text x="740" y="80" text-anchor="middle" class="svg-title">Database Layer</text>
+                            <text x="665" y="120" class="svg-label">• SQLite3 File</text>
+                            <text x="665" y="145" class="svg-label">• Database: rental.db</text>
+                            <text x="665" y="170" class="svg-label">• 5 Normalized tables</text>
+                            <text x="665" y="195" class="svg-label">• Foreign Key mapping</text>
+                        </svg>
+                    </div>
+                    
+                    <div style="font-size: 11px; text-align: center; color: var(--muted-text); margin-top: 10px; font-style: italic;">
+                        Figure: Complete data flow boundary showing separation of client request endpoints from database queries.
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | System Architecture</span>
+                        <span>8 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Modules -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">07. Modules</div>
+                        <h2 class="slide-title">System Functional Modules</h2>
+                    </div>
+                    
+                    <div class="col-layout-2">
+                        <div class="slide-card">
+                            <h4 class="card-title">🔑 Administrator Modules</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Dashboard Analytics:</strong> Renders real-time aggregate KPI statistics, including revenue timelines and active tenancy counters.</li>
+                                    <li><strong>Property CRUD:</strong> Admin dashboard handles complete unit parameters and expected income figures.</li>
+                                    <li><strong>Tenant Management:</strong> Directs lease setups, mapping tenants to vacant properties dynamically.</li>
+                                    <li><strong>Financial Ledger:</strong> Records manual payment inputs against tenant ledger rows.</li>
+                                    <li><strong>Maintenance Desk:</strong> Accesses global issue queue, updating states (Open, In Progress, Resolved).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">👤 Tenant Portal Modules</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Self-Registration:</strong> Creates restricted user logins linked automatically to tenant fields.</li>
+                                    <li><strong>Unit Discovery:</strong> Dynamic browse interface mapping active vacant properties.</li>
+                                    <li><strong>My Lease Profile:</strong> Displays active contract dates, terms, and monthly rent values.</li>
+                                    <li><strong>Digital Ledger:</strong> Accesses read-only feeds of past rental transactions.</li>
+                                    <li><strong>Maintenance Submissions:</strong> Form to report structural failures, appending the property ID.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | System Modules</span>
+                        <span>9 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 10: Database Design -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">08. Database Design</div>
+                        <h2 class="slide-title">Relational Relational Schemas</h2>
+                    </div>
+                    
+                    <div class="card-grid-3x1">
+                        <div class="slide-card">
+                            <h4 class="card-title">Database Storage</h4>
+                            <p class="card-desc">SQLite engine stores data in local 'rental.db' file. Enforces Foreign Key boundaries, mapping records between tables securely to maintain integrity.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Major Tables</h4>
+                            <p class="card-desc"><strong>users:</strong> Account auth & roles.
+                            <br><strong>properties:</strong> Address & unit states.
+                            <br><strong>tenants:</strong> Lease assignments.
+                            <br><strong>transactions:</strong> Rent ledgers.
+                            <br><strong>maintenance:</strong> Issue tickets.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Relational Paths</h4>
+                            <p class="card-desc"><strong>users ⟷ tenants</strong> (1:1 / 0:1)
+                            <br><strong>properties ⟷ tenants</strong> (1:N)
+                            <br><strong>tenants ⟷ transactions</strong> (1:N)
+                            <br><strong>tenants ⟷ maintenance</strong> (1:N)</p>
+                        </div>
+                    </div>
+
+                    <div class="placeholder-box" style="margin-top: 15px; height: 110px;">
+                        <span style="font-weight: bold; color: var(--blue-accent);">[ ER DIAGRAM SCHEMA MAP PLACEHOLDER ]</span>
+                        <span style="font-size: 11px; margin-top: 4px;">Displays users mapping to tenants linked to properties, tracking parent transactions and maintenance tickets.</span>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Database Design</span>
+                        <span>10 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 11: Normalization -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">09. Normalization</div>
+                        <h2 class="slide-title">Relational Schema Normalization (3NF)</h2>
+                    </div>
+                    
+                    <div class="card-grid-3x1">
+                        <div class="slide-card">
+                            <h4 class="card-title">First Normal Form (1NF)</h4>
+                            <p class="card-desc"><strong>Atomic Values & PKs:</strong>
+                            <br>• Table attributes hold indivisible values.
+                            <br>• Removes lists inside cells.
+                            <br>• Auto-increment integer Primary Key ('id') is defined in every table, guaranteeing row uniqueness.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Second Normal Form (2NF)</h4>
+                            <p class="card-desc"><strong>No Partial Dependencies:</strong>
+                            <br>• Inherently satisfied by using surrogate single-column primary keys.
+                            <br>• All non-key attributes (e.g. address, lease end) rely strictly and wholly on the table ID, eliminating partial key dependencies.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Third Normal Form (3NF)</h4>
+                            <p class="card-desc"><strong>No Transitive Dependencies:</strong>
+                            <br>• Addresses transitive links.
+                            <br>• Removes duplicate landlord info or tenant names in transactions. Uses Foreign Key pointers instead.
+                            <br>• Relies on SQL JOINs during runtime, blocking update anomalies.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Database Normalization</span>
+                        <span>11 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 12: Workflow -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">10. Workflows</div>
+                        <h2 class="slide-title">System Methodology & Workflow Chart</h2>
+                    </div>
+                    
+                    <div class="svg-container" style="background-color: var(--white); padding: 10px;">
+                        <svg width="850" height="290" viewBox="0 0 850 290">
+                            <!-- Step 1 -->
+                            <rect x="10" y="30" width="180" height="200" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                            <rect x="10" y="30" width="180" height="40" rx="6" fill="#3b82f6"/>
+                            <text x="100" y="55" text-anchor="middle" class="svg-title" fill="#ffffff">1. INITIALIZATION</text>
+                            <text x="25" y="100" class="svg-label">• Admin logs property</text>
+                            <text x="25" y="125" class="svg-label">• Specifies address/units</text>
+                            <text x="25" y="150" class="svg-label">• Sets expected income</text>
+                            <text x="100" y="200" text-anchor="middle" class="svg-subtext" fill="#ef4444">Default state: VACANT</text>
+
+                            <!-- Arrow 1-2 -->
+                            <path d="M 195 130 L 220 130" stroke="#3b82f6" stroke-width="2" fill="none"/>
+                            <polygon points="225,130 217,126 217,134" fill="#3b82f6"/>
+
+                            <!-- Step 2 -->
+                            <rect x="225" y="30" width="180" height="200" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                            <rect x="225" y="30" width="180" height="40" rx="6" fill="#3b82f6"/>
+                            <text x="315" y="55" text-anchor="middle" class="svg-title" fill="#ffffff">2. ONBOARDING</text>
+                            <text x="240" y="100" class="svg-label">• Tenant registers login</text>
+                            <text x="240" y="125" class="svg-label">• Admin sets lease term</text>
+                            <text x="240" y="150" class="svg-label">• Selects property ID</text>
+                            <text x="315" y="200" text-anchor="middle" class="svg-subtext" fill="#3b82f6">Link via Foreign Key</text>
+
+                            <!-- Arrow 2-3 -->
+                            <path d="M 410 130 L 435 130" stroke="#3b82f6" stroke-width="2" fill="none"/>
+                            <polygon points="440,130 432,126 432,134" fill="#3b82f6"/>
+
+                            <!-- Step 3 -->
+                            <rect x="440" y="30" width="180" height="200" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                            <rect x="440" y="30" width="180" height="40" rx="6" fill="#3b82f6"/>
+                            <text x="530" y="55" text-anchor="middle" class="svg-title" fill="#ffffff">3. AUTOMATION</text>
+                            <text x="455" y="100" class="svg-label">• Status changes to</text>
+                            <text x="455" y="120" class="svg-label">  'OCCUPIED' in DB</text>
+                            <text x="455" y="145" class="svg-label">• Adjusts total counts</text>
+                            <text x="530" y="200" text-anchor="middle" class="svg-subtext" fill="#107c41">Zero manual errors</text>
+
+                            <!-- Arrow 3-4 -->
+                            <path d="M 625 130 L 650 130" stroke="#3b82f6" stroke-width="2" fill="none"/>
+                            <polygon points="655,130 647,126 647,134" fill="#3b82f6"/>
+
+                            <!-- Step 4 -->
+                            <rect x="655" y="30" width="180" height="200" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                            <rect x="655" y="30" width="180" height="40" rx="6" fill="#3b82f6"/>
+                            <text x="745" y="55" text-anchor="middle" class="svg-title" fill="#ffffff">4. OPERATIONS</text>
+                            <text x="670" y="100" class="svg-label">• Admin logs rent</text>
+                            <text x="670" y="125" class="svg-label">• Tenant submits tickets</text>
+                            <text x="670" y="150" class="svg-label">• Admin resolves tickets</text>
+                            <text x="745" y="200" text-anchor="middle" class="svg-subtext" fill="#0f2043">Continuous cycle</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Methodology Workflows</span>
+                        <span>12 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 13: Tenant Allocation Logic -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">11. Process Logic</div>
+                        <h2 class="slide-title">Onboarding & Deletion Logic</h2>
+                    </div>
+                    
+                    <div class="col-layout-2">
+                        <div class="slide-card">
+                            <h4 class="card-title">Tenant Allocation Backend Flow</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Form parameters:</strong> Admin inputs tenant data, lease dates, and select property ID.</li>
+                                    <li><strong>Relational Check:</strong> System queries the database targeting properties table to confirm status == 'vacant' before processing.</li>
+                                    <li><strong>Commit Lease:</strong> Inserts tenant row, linking the user ID and property ID keys.</li>
+                                    <li><strong>Cascade Status:</strong> Automatically mutates properties.status to 'occupied' and updates occupancy rate.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Eviction / Deletion Cascade Flow</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Purge Action:</strong> Admin deletes the tenant row using dashboard controls.</li>
+                                    <li><strong>Grab Property Key:</strong> Controller queries target tenant row to retrieve bound property ID prior to deletion.</li>
+                                    <li><strong>Clear Tenant Row:</strong> Executes SQL 'DELETE FROM tenants WHERE id = ?'.</li>
+                                    <li><strong>Revert Property status:</strong> Runs SQL query updating property row: SET status = 'vacant', occupancy_rate = 0, releasing unit.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Process Logic</span>
+                        <span>13 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 14: System Implementation -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">12. Implementation</div>
+                        <h2 class="slide-title">System Implementation Details</h2>
+                    </div>
+                    
+                    <div class="card-grid-3x1">
+                        <div class="slide-card">
+                            <h4 class="card-title">Backend Routes</h4>
+                            <p class="card-desc">Flask backend maps endpoints via route decorators. Authenticated sessions check cookies on every request. Route helper logic queries DB and hands structured tuples to templates.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Frontend Templating</h4>
+                            <p class="card-desc">Uses server-side Jinja2 loops to hydrate DOM tables. Uses custom filters to parse integers to currency strings. Appends Tailwind CSS classes directly for clean interfaces.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Boot Environment</h4>
+                            <p class="card-desc">Runs WSGI developer engine locally on port 3000. Incorporates autonomous setup routines that compile 5 database tables on the first boot in clean environments.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Implementation</span>
+                        <span>14 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 15: Output Screens -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">13. Interface Screens</div>
+                        <h2 class="slide-title">Key Application Output Screens</h2>
+                    </div>
+                    
+                    <div class="card-grid-2x2">
+                        <div class="placeholder-box" style="padding: 15px; height: 160px;">
+                            <span style="font-weight: bold; color: var(--blue-accent); font-size: 15px;">LOGIN & AUTH VIEW</span>
+                            <p style="font-size: 11px; color: var(--white); margin: 6px 0 0 0;">Enter secure credentials. Supports login, user registrations, and secure reset email actions.</p>
+                        </div>
+                        <div class="placeholder-box" style="padding: 15px; height: 160px;">
+                            <span style="font-weight: bold; color: var(--blue-accent); font-size: 15px;">ADMIN DASHBOARD</span>
+                            <p style="font-size: 11px; color: var(--white); margin: 6px 0 0 0;">Aggregated charts showing total revenue, active units, and expiring lease alerts.</p>
+                        </div>
+                        <div class="placeholder-box" style="padding: 15px; height: 160px;">
+                            <span style="font-weight: bold; color: var(--blue-accent); font-size: 15px;">TENANT DIRECTORY</span>
+                            <p style="font-size: 11px; color: var(--white); margin: 6px 0 0 0;">Index tables showing tenant leases. Triggers tenant onboarding modals to assign vacant properties.</p>
+                        </div>
+                        <div class="placeholder-box" style="padding: 15px; height: 160px;">
+                            <span style="font-weight: bold; color: var(--blue-accent); font-size: 15px;">TENANT PORTAL VIEW</span>
+                            <p style="font-size: 11px; color: var(--white); margin: 6px 0 0 0;">Shows active lease details, dynamic read-only transaction feeds, and maintenance ticket forms.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Output Screens</span>
+                        <span>15 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 16: Testing -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">14. Testing & Validation</div>
+                        <h2 class="slide-title">System Testing Matrix & Results</h2>
+                    </div>
+                    
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>TC ID</th>
+                                <th>CATEGORY</th>
+                                <th>TEST METHODOLOGY & STEPS</th>
+                                <th>EXPECTED SYSTEM BEHAVIOR</th>
+                                <th>RESULT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TC_01</strong></td>
+                                <td>Authentication</td>
+                                <td>Log in with unregistered email or bad password strings.</td>
+                                <td>Reject credentials, refuse session creation, and flash error message.</td>
+                                <td><span class="pass-tag">PASS</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TC_02</strong></td>
+                                <td>Security Gate</td>
+                                <td>Attempt accessing /properties URL directly while logged out.</td>
+                                <td>Route wrapper intercepts request, bounces user, and redirects to login page.</td>
+                                <td><span class="pass-tag">PASS</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TC_04</strong></td>
+                                <td>Property CRUD</td>
+                                <td>Admin adds a property using address, units, and income numbers.</td>
+                                <td>Saves parameters in database, setting status to vacant and occupancy to 0.</td>
+                                <td><span class="pass-tag">PASS</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TC_05</strong></td>
+                                <td>Allocation</td>
+                                <td>Admin links new tenant profile to an available property.</td>
+                                <td>Saves tenant lease data, mutating property.status to occupied.</td>
+                                <td><span class="pass-tag">PASS</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TC_07</strong></td>
+                                <td>Relational Link</td>
+                                <td>Admin deletes active tenant profile from dashboard table.</td>
+                                <td>Tenant row is purged; database updates associated property to vacant.</td>
+                                <td><span class="pass-tag">PASS</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | System Testing</span>
+                        <span>16 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 17: Advantages -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">15. Advantages</div>
+                        <h2 class="slide-title">Proposed System Key Benefits</h2>
+                    </div>
+                    
+                    <div class="row-card-container">
+                        <div class="row-card">
+                            <span class="row-card-title">Centralized Relational Database</span>
+                            <span class="row-card-desc">Eliminates scattered offline spreadsheets. Relational tables act as the central authority, preventing data redundancy.</span>
+                        </div>
+                        <div class="row-card">
+                            <span class="row-card-title">Status Mutation Automation</span>
+                            <span class="row-card-desc">Frees property administrators from tracking vacant units manually. Triggers change status flags immediately during tenant assignment or lease deletion.</span>
+                        </div>
+                        <div class="row-card">
+                            <span class="row-card-title">Tenant Self-Service Desks</span>
+                            <span class="row-card-desc">Reduces property managers' call volumes. Empowered tenants can verify payment histories and submit maintenance requests at any time.</span>
+                        </div>
+                        <div class="row-card">
+                            <span class="row-card-title">Real-Time Data Analytics</span>
+                            <span class="row-card-desc">Generates immediate decision metrics, calculating gross income averages, vacancy ratios, and expiring lease alerts.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Key Advantages</span>
+                        <span>17 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 18: Limitations & Roadmap -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">16. Limitations</div>
+                        <h2 class="slide-title">System Limitations & Future Roadmap</h2>
+                    </div>
+                    
+                    <div class="col-layout-2">
+                        <div class="slide-card danger">
+                            <h4 class="card-title" style="color: var(--light-red) !important;">Current Limitations</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>SQLite Concurrency Limit:</strong> SQLite blocks writes globally on database files, restricting concurrent multi-agent data modifications.</li>
+                                    <li><strong>Manual Payment Logging:</strong> Lacks automated payment gateway APIs, requiring managers to log transactions manually.</li>
+                                    <li><strong>Local Email Workers:</strong> Onboarding notifications execute successfully but lack SMS or push notifications support.</li>
+                                    <li><strong>Net profit Calculations:</strong> Tracks gross revenue, ignoring building expenses and repair costs.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Future Scope & Roadmap</h4>
+                            <div class="card-desc">
+                                <ul>
+                                    <li><strong>Payment Gateways:</strong> Integrate Stripe or Razorpay APIs to allow tenants to pay rent online and auto-update the ledger.</li>
+                                    <li><strong>CRON Task Workers:</strong> Deploy background celery workers to send email and SMS rent payment reminders.</li>
+                                    <li><strong>Digital Lease Signatures:</strong> Integrate DocuSign API to execute virtual lease agreements online.</li>
+                                    <li><strong>Database Scale-Up:</strong> Migrate SQLite schemas to PostgreSQL cluster engines to support simultaneous connections.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Limitations & Roadmap</span>
+                        <span>18 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 19: Conclusion -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">17. Conclusion</div>
+                        <h2 class="slide-title">Project Summary & Key Takeaways</h2>
+                    </div>
+                    
+                    <div class="card-grid-3x1">
+                        <div class="slide-card">
+                            <h4 class="card-title">Core Achievements</h4>
+                            <p class="card-desc">Successfully developed a secure, role-segregated portal system for rental properties. Decoupled admin controls from tenant views, standardizing data access and operations.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Key System Takeaways</h4>
+                            <p class="card-desc">Proved that automated state tracking removes double-booking errors. Lowered administrative overhead by providing self-service desk dashboards to tenants.</p>
+                        </div>
+                        <div class="slide-card">
+                            <h4 class="card-title">Learning Outcomes</h4>
+                            <p class="card-desc">Mastered MVC design patterns in Flask, database normalization (3NF) for data consistency, and responsive styling using Tailwind CSS utility classes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | Conclusion</span>
+                        <span>19 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 20: Bibliography & Q&A -->
+            <section>
+                <div class="slide-container">
+                    <div class="header-section">
+                        <div class="category-lbl">18. Bibliography</div>
+                        <h2 class="slide-title">References & Thank You</h2>
+                    </div>
+                    
+                    <div class="col-layout-2">
+                        <div class="slide-card">
+                            <h4 class="card-title">References & Literature</h4>
+                            <div class="card-desc" style="font-size: 11px;">
+                                <strong>[1] Grinberg, Miguel.</strong> <i>Flask Web Development: Developing Web Applications with Python.</i> O'Reilly Media.
+                                <br><br>
+                                <strong>[2] Silberschatz, Abraham.</strong> <i>Database System Concepts.</i> McGraw-Hill Education, 7th Edition.
+                                <br><br>
+                                <strong>[3] Tailwind CSS Documentation.</strong> <i>Utility-First CSS Design Framework.</i> Available at: tailwindcss.com/docs
+                                <br><br>
+                                <strong>[4] Jinja2 Templating Reference.</strong> <i>Pallets Projects Documentation.</i> Available at: jinja.palletsprojects.com
+                                <br><br>
+                                <strong>[5] Pressman, Roger.</strong> <i>Software Engineering: A Practitioner's Approach.</i> McGraw-Hill.
+                            </div>
+                        </div>
+                        <div class="slide-card" style="background-color: var(--navy); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                            <h2 style="color: var(--white); font-size: 38px; margin: 0 0 10px 0; letter-spacing: 1px;">THANK YOU</h2>
+                            <h4 style="color: var(--blue-accent); font-size: 20px; font-weight: 500; margin: 0 0 25px 0;">Questions & Answers</h4>
+                            <p style="color: var(--muted-text); font-size: 11px; margin: 0;">Estate Ledger | Smart Property Management System</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <span>Estate Ledger | References</span>
+                        <span>20 / 20</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+    <script>
+        // Initialize Reveal.js presentation with zoom, slide numbers, and smooth transitions
+        Reveal.initialize({
+            width: 1200,
+            height: 700,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0,
+            controls: true,
+            progress: true,
+            history: true,
+            center: false,
+            transition: 'slide', // none/fade/slide/convex/concave/zoom
+            slideNumber: false // Handled manually in footer section
+        });
+    </script>
+</body>
+</html>

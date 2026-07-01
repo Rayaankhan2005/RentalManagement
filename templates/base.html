@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Rental Management Dashboard{% endblock %}</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#bcc7de",
+              "on-primary-container": "#79849a",
+              "outline-variant": "#c6c6cd",
+              "tertiary-container": "#271901",
+              "surface-tint": "#545f73",
+              "surface-container-highest": "#e0e3e5",
+              "tertiary-fixed": "#fcdeb5",
+              "surface-container-lowest": "#ffffff",
+              outline: "#76777d",
+              "on-primary-fixed-variant": "#3c475a",
+              "surface-container-high": "#e6e8ea",
+              "on-tertiary": "#ffffff",
+              secondary: "#505f76",
+              "on-secondary-fixed-variant": "#38485d",
+              "tertiary-fixed-dim": "#dec29a",
+              "on-primary": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "on-background": "#191c1e",
+              "on-secondary": "#ffffff",
+              primary: "#000000",
+              "on-tertiary-fixed": "#271901",
+              "surface-variant": "#e0e3e5",
+              "on-primary-fixed": "#111c2d",
+              "surface-dim": "#d8dadc",
+              "on-error": "#ffffff",
+              error: "#ba1a1a",
+              "surface-bright": "#f7f9fb",
+              "secondary-fixed": "#d3e4fe",
+              "on-surface": "#191c1e",
+              surface: "#f7f9fb",
+              "on-error-container": "#93000a",
+              "inverse-surface": "#2d3133",
+              "surface-container": "#eceef0",
+              tertiary: "#000000",
+              "surface-container-low": "#f2f4f6",
+              "secondary-fixed-dim": "#b7c8e1",
+              "on-tertiary-container": "#98805d",
+              "on-secondary-fixed": "#0b1c30",
+              background: "#f7f9fb",
+              "primary-fixed": "#d8e3fb",
+              "primary-fixed-dim": "#bcc7de",
+              "on-secondary-container": "#54647a",
+              "on-tertiary-fixed-variant": "#574425",
+              "primary-container": "#111c2d",
+              "on-surface-variant": "#45464d",
+              "error-container": "#ffdad6",
+              "secondary-container": "#d0e1fb",
+            },
+            fontFamily: {
+              headline: ["Manrope", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              label: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .font-manrope,
+      h1,
+      h2,
+      h3,
+      .font-headline {
+        font-family: "Manrope", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        vertical-align: middle;
+      }
+      .tonal-shift-no-borders {
+        border: none !important;
+      }
+      .flat-no-shadows {
+        box-shadow: none !important;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface font-body text-on-background antialiased overflow-x-hidden min-h-screen"
+  >
+    {% block content %}{% endblock %}
+
+    {# Flash message toasts — backend validation errors & success notices #}
+    {% block scripts %}{% endblock %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div id="flash-container" style="position:fixed;top:1rem;right:1rem;z-index:9999;display:flex;flex-direction:column;gap:0.5rem;max-width:24rem;">
+          {% for category, message in messages %}
+            <div class="flash-toast" style="
+              display:flex;align-items:flex-start;gap:0.75rem;
+              padding:0.875rem 1rem;border-radius:0.75rem;
+              background:{% if category == 'error' %}#ffdad6{% else %}#e8f5e9{% endif %};
+              border:1px sohilid {% if category == 'error' %}rgba(186,26,26,0.2){% else %}#c8e6c9{% endif %};
+              color:{% if category == 'error' %}#93000a{% else %}#1b5e20{% endif %};
+              font-family:'Inter',sans-serif;font-size:13px;font-weight:500;
+              box-shadow:0 4px 12px rgba(0,0,0,0.08);
+            ">
+              <span class="material-symbols-outlined" style="font-size:18px;flex-shrink:0;margin-top:1px;">
+                {% if category == 'error' %}error{% else %}check_circle{% endif %}
+              </span>
+              <span>{{ message }}</span>
+              <button onclick="this.parentElement.remove()" style="margin-left:auto;background:none;border:none;cursor:pointer;opacity:0.6;font-size:16px;line-height:1;padding:0 0 0 0.5rem;">&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+        <script>
+          // Auto-dismiss flash messages after 5 seconds
+          setTimeout(function() {
+            var fc = document.getElementById('flash-container');
+            if (fc) fc.style.transition = 'opacity 0.4s', fc.style.opacity = '0', setTimeout(function(){ if(fc) fc.remove(); }, 400);
+          }, 5000);
+        </script>
+      {% endif %}
+    {% endwith %}
+  </body>
+</html>

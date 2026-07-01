@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Estate Ledger | User Management{% endblock %}
+{% block content %}
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col py-6 w-60 border-r border-[#e8edf2] bg-white dark:bg-slate-900 z-50">
+    <div class="px-5 mb-2 flex items-center gap-3 border-b border-[#f0f4f8] pb-4">
+        <div class="rounded-xl w-9 h-9 flex items-center justify-center" style="background: linear-gradient(135deg, #111c2d 0%, #1e3a5f 100%);">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
+        </div>
+        <div>
+            <h1 class="font-manrope text-[15px] font-bold text-[#111c2d] dark:text-white leading-tight">Estate Ledger</h1>
+            <p class="text-[9px] uppercase tracking-widest text-[#79849a] font-bold">Admin Portal</p>
+        </div>
+    </div>
+    <nav class="flex-1 px-3 space-y-0.5 mt-2">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/dashboard">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="font-manrope text-[13px]">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/properties">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <span class="font-manrope text-[13px]">Properties</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/tenants">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span class="font-manrope text-[13px]">Tenants</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/financials">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="font-manrope text-[13px]">Revenue</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/maintenance">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <span class="font-manrope text-[13px]">Maintenance</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/settings">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span class="font-manrope text-[13px]">Settings</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/applications">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span class="font-manrope text-[13px]">Applications</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#111c2d] text-white font-semibold text-[13px] shadow-sm" href="/admin/users">
+            <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+            <span class="font-manrope text-[13px]">Users</span>
+        </a>
+    </nav>
+    <div class="px-4 mt-auto border-t border-[#f0f4f8] pt-3 space-y-1">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#ba1a1a]/80 hover:bg-red-50/60 hover:text-[#ba1a1a] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="font-manrope text-[13px]">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-60 h-14 flex items-center justify-between px-8 z-40 bg-white/95 backdrop-blur-md border-b border-[#e8edf2]">
+    <div class="flex items-center bg-white border border-[#e0e3e5] px-3 py-1.5 rounded-md w-72 lg:w-96 shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-[18px] mr-2">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-[13px] w-full text-on-surface p-0 outline-none" placeholder="Search system logs..." type="text"/>
+    </div>
+    <div class="flex items-center gap-5">
+        <div class="flex items-center gap-2">
+            <button class="relative p-1.5 text-secondary hover:bg-[#eceef0] rounded-md transition-colors">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+            </button>
+        </div>
+        <div class="h-6 w-[1px] bg-outline-variant/40"></div>
+        <div class="flex items-center gap-2.5">
+            <div class="text-right hidden sm:block">
+                <p class="text-[13px] font-bold text-primary-container leading-tight">{{ session.get('name', 'Admin') }}</p>
+                <p class="text-[10px] text-secondary font-medium">{{ session.get('role', 'Admin') }}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-[#eceef0] border border-[#e0e3e5] flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary text-[18px]">person</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="ml-60 pt-20 px-6 sm:px-8 pb-12 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+            <div>
+                <p class="text-[10px] text-secondary tracking-widest font-semibold uppercase mb-1">Admin Operations</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-primary-container tracking-tight font-headline">User Management</h2>
+                <p class="text-secondary text-[13px] font-medium mt-1">Manage system accounts and access control.</p>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="bg-white border border-[#e8edf2] rounded-2xl shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden mb-6">
+            <!-- Column Headers -->
+            <div class="grid grid-cols-12 px-5 py-3 bg-[#f7f9fb] border-b border-[#e0e3e5] text-[10px] uppercase tracking-widest font-bold text-secondary">
+                <div class="col-span-1">ID</div>
+                <div class="col-span-3">Name</div>
+                <div class="col-span-4">Email</div>
+                <div class="col-span-2">Role</div>
+                <div class="col-span-2 flex justify-end">Actions</div>
+            </div>
+            <!-- User Rows -->
+            {% for user in users %}
+            <div class="grid grid-cols-12 items-center px-5 py-3 border-b border-[#f2f4f6] hover:bg-[#f8fafd] transition-colors last:border-b-0">
+                <div class="col-span-1">
+                    <p class="text-[12px] font-bold text-primary-container">#{{ user.id }}</p>
+                </div>
+                <div class="col-span-3">
+                    <h4 class="font-semibold text-[13px] text-primary-container">{{ user.name }}</h4>
+                </div>
+                <div class="col-span-4">
+                    <p class="text-[13px] text-secondary">{{ user.email }}</p>
+                </div>
+                <div class="col-span-2">
+                    {% if user.role == 'Admin' %}
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#primary-fixed] text-primary-container border border-[#e0e3e5] text-[10px] font-bold uppercase tracking-wide">Admin</span>
+                    {% else %}
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 text-[10px] font-bold uppercase tracking-wide">{{ user.role }}</span>
+                    {% endif %}
+                </div>
+                <div class="col-span-2 flex justify-end gap-1.5">
+                    {% if user.id != session.get('user_id') %}
+                    <form action="/admin/delete_user/{{ user.id }}" method="POST" onsubmit="return confirm('DANGER: This will delete the user and any associated tenant record. Proceed?')">
+                        <button type="submit" class="px-3 py-1.5 flex items-center gap-1 rounded-md bg-[#ffdad6]/50 text-[#ba1a1a] border border-[#ffdad6] hover:bg-[#ba1a1a] hover:text-white transition-colors text-[11px] font-bold">
+                            <span class="material-symbols-outlined text-[14px]">delete</span> Delete
+                        </button>
+                    </form>
+                    {% else %}
+                    <span class="text-[11px] font-bold text-[#c6c6cd] italic px-3 py-1.5">Current User</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="py-16 text-center">
+                <p class="text-[13px] text-secondary">No users found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Applications | Estate Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: { extend: { colors: { "error": "#ba1a1a", "secondary": "#505f76", "primary-container": "#111c2d", "surface-container": "#eceef0", "surface": "#f7f9fb", "secondary-container": "#d0e1fb", "on-secondary-container": "#54647a", "outline-variant": "#c6c6cd" },
+        fontFamily: { "headline": ["Manrope"], "body": ["Inter"] },
+        borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" } } }
+    }
+</script>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    body { font-family: 'Inter', sans-serif; background: #f7f9fb; }
+    h1,h2,h3,h4 { font-family: 'Manrope', sans-serif; }
+</style>
+</head>
+<body class="text-[#191c1e] min-h-screen">
+
+<!-- Sidebar -->
+<aside class="h-screen w-56 fixed left-0 top-0 bg-[#eceef0] border-r border-[#e0e3e5] flex flex-col py-6 px-3 z-50">
+    <div class="mb-8 px-2">
+        <div class="text-[15px] font-bold text-[#111c2d] font-headline">Estate Ledger</div>
+        <div class="text-[9px] font-bold tracking-widest text-[#79849a] uppercase mt-0.5">Tenant Portal</div>
+    </div>
+    <nav class="flex-1 space-y-1">
+        <a href="/tenant_dashboard" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-[13px] font-headline">Dashboard</span>
+        </a>
+        <a href="/tenant_payments" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="text-[13px] font-headline">Payments</span>
+        </a>
+        <a href="/tenant_maintenance" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">emergency_home</span>
+            <span class="text-[13px] font-headline">Complaints</span>
+        </a>
+        <a href="/tenant_profile" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <span class="text-[13px] font-headline">Profile</span>
+        </a>
+        <a href="/tenant_applications" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#111c2d] font-semibold bg-white shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span class="text-[13px] font-headline">Applications</span>
+        </a>
+    </nav>
+    <div class="mt-auto px-1 space-y-2">
+        <a href="/explore" class="w-full flex items-center justify-center gap-2 py-2.5 bg-[#111c2d] text-white rounded-lg font-semibold text-[13px] hover:opacity-90 transition-opacity shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">search</span>
+            Explore Properties
+        </a>
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#ba1a1a] hover:opacity-70 transition-opacity">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="text-[13px] font-headline">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="ml-56 p-8 min-h-screen">
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="mb-6 space-y-2">
+        {% for category, message in messages %}
+        <div class="flex items-center gap-3 px-4 py-3 rounded-lg text-[13px] font-medium
+            {% if category == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-green-50 text-green-700 border border-green-200{% endif %}">
+            <span class="material-symbols-outlined text-[18px]">{% if category == 'error' %}error{% else %}check_circle{% endif %}</span>
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-[22px] font-bold text-[#111c2d] font-headline">My Applications</h1>
+        <p class="text-[13px] text-[#505f76] mt-1">Track the status of your rental applications below.</p>
+    </div>
+
+    {% if applications %}
+    <div class="space-y-4">
+        {% for app in applications %}
+        <div class="bg-white border border-[#e0e3e5] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-sm">
+            <!-- Property info -->
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="material-symbols-outlined text-[20px] text-[#111c2d]">apartment</span>
+                    <h3 class="font-bold text-[15px] text-[#111c2d] font-headline truncate">{{ app.property_name }}</h3>
+                </div>
+                <p class="text-[12px] text-[#505f76] mb-3">{{ app.address }}</p>
+                <div class="flex flex-wrap gap-4 text-[12px] text-[#505f76]">
+                    <span><strong class="text-[#111c2d]">Rent:</strong> {{ app.monthly_income | rupee }}/mo</span>
+                    <span><strong class="text-[#111c2d]">Move-in:</strong> {{ app.move_in_date or '—' }}</span>
+                    <span><strong class="text-[#111c2d]">Term:</strong> {{ app.lease_term }} months</span>
+                </div>
+                {% if app.message %}
+                <p class="mt-2 text-[12px] text-[#505f76] italic">"{{ app.message }}"</p>
+                {% endif %}
+            </div>
+
+            <!-- Status badge -->
+            <div class="flex-shrink-0">
+                {% if app.status == 'Approved' %}
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold bg-green-50 text-green-700 border border-green-200">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    Approved
+                </span>
+                <p class="text-[11px] text-green-600 mt-1 text-center">Property has been assigned!</p>
+                {% elif app.status == 'Rejected' %}
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold bg-red-50 text-red-700 border border-red-200">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1;">cancel</span>
+                    Rejected
+                </span>
+                <p class="text-[11px] text-[#505f76] mt-1 text-center">You may apply elsewhere.</p>
+                {% else %}
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold bg-yellow-50 text-yellow-700 border border-yellow-200">
+                    <span class="material-symbols-outlined text-[14px]">schedule</span>
+                    Pending
+                </span>
+                <p class="text-[11px] text-[#505f76] mt-1 text-center">Awaiting admin review.</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <!-- Empty state -->
+    <div class="bg-white border border-[#e0e3e5] rounded-xl p-16 text-center shadow-sm">
+        <span class="material-symbols-outlined text-[48px] text-[#c6c6cd] mb-4 block">assignment</span>
+        <h3 class="text-[16px] font-bold text-[#111c2d] font-headline mb-2">No Applications Yet</h3>
+        <p class="text-[13px] text-[#505f76] mb-6">You haven't applied to any properties yet. Explore available listings to get started.</p>
+        <a href="/explore" class="inline-flex items-center gap-2 bg-[#111c2d] text-white px-5 py-2.5 rounded-lg font-semibold text-[13px] hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]">search</span>
+            Browse Properties
+        </a>
+    </div>
+    {% endif %}
+
+</main>
+</body>
+</html>

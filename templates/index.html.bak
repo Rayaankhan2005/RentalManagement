@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Estate Ledger — Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    h1,h2,h3,h4 { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+
+    .role-card {
+        position: relative; cursor: pointer; border-radius: 1.25rem;
+        border: 2px solid transparent; transition: all 0.25s ease;
+        overflow: hidden;
+    }
+    .role-card:hover { transform: translateY(-4px); }
+    .role-card.owner { background: linear-gradient(145deg, #111c2d 0%, #1e3a5f 100%); border-color: #2a4a7f; }
+    .role-card.owner:hover { border-color: #4a7abf; box-shadow: 0 20px 60px rgba(17,28,45,0.5); }
+    .role-card.tenant { background: #ffffff; border-color: #e0e3e5; }
+    .role-card.tenant:hover { border-color: #111c2d; box-shadow: 0 20px 60px rgba(17,28,45,0.12); }
+
+    .card-glow { position:absolute; border-radius:50%; filter:blur(60px); pointer-events:none; }
+</style>
+</head>
+<body class="min-h-screen bg-[#f7f9fb] flex flex-col">
+
+<!-- Header -->
+<header class="w-full px-8 py-5 flex items-center justify-between max-w-6xl mx-auto">
+    <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 bg-[#111c2d] rounded-lg flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-[17px]" style="font-variation-settings:'FILL' 1;">architecture</span>
+        </div>
+        <span class="text-[#111c2d] font-bold text-[17px]" style="font-family:Manrope,sans-serif;">Estate Ledger</span>
+    </div>
+    <a href="/login" class="text-[13px] font-semibold text-[#505f76] hover:text-[#111c2d] transition-colors flex items-center gap-1">
+        Already have an account?
+        <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+    </a>
+</header>
+
+<!-- Main -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 py-10">
+
+    <!-- Hero text -->
+    <div class="text-center mb-12">
+        <p class="text-[11px] font-bold text-[#79849a] uppercase tracking-widest mb-3">Welcome to Estate Ledger</p>
+        <h1 class="text-[32px] sm:text-[40px] font-extrabold text-[#111c2d] leading-tight mb-3">
+            How are you using<br/>Estate Ledger?
+        </h1>
+        <p class="text-[15px] text-[#505f76] max-w-sm mx-auto">Select your role to get started.</p>
+    </div>
+
+    <!-- Role Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl">
+
+        <!-- Owner / Admin Card -->
+        <div class="role-card owner p-7 flex flex-col">
+            <div class="card-glow w-48 h-48 bg-blue-500/20 -top-12 -right-12"></div>
+
+            <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-white text-[28px]" style="font-variation-settings:'FILL' 1;">domain</span>
+            </div>
+
+            <p class="text-[11px] font-bold text-white/40 uppercase tracking-widest mb-1">I am a</p>
+            <h2 class="text-[24px] font-extrabold text-white mb-2" style="font-family:Manrope,sans-serif;">Property Owner</h2>
+            <p class="text-[13px] text-white/60 leading-relaxed mb-6 flex-1">
+                Manage your portfolio, track rent, handle maintenance, and review tenant applications.
+            </p>
+
+            <div class="space-y-1.5 mb-7">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-green-400 text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    <span class="text-[12px] text-white/70">Manage properties &amp; tenants</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-green-400 text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    <span class="text-[12px] text-white/70">Revenue tracking &amp; reports</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-green-400 text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    <span class="text-[12px] text-white/70">Approve rental applications</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-green-400 text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    <span class="text-[12px] text-white/70">Maintenance queue</span>
+                </div>
+            </div>
+
+            <div class="space-y-2 relative z-10">
+                <a href="/login"
+                   class="flex items-center justify-center gap-2 w-full py-3 bg-white text-[#111c2d] rounded-xl font-bold text-[13px] hover:bg-white/90 transition-colors"
+                   style="font-family:Manrope,sans-serif;">
+                    Sign In as Owner
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </a>
+                <a href="/register?role=Admin"
+                   class="flex items-center justify-center gap-2 w-full py-2.5 bg-white/10 border border-white/15 text-white rounded-xl font-semibold text-[12px] hover:bg-white/15 transition-colors">
+                    Create Owner Account
+                </a>
+            </div>
+        </div>
+
+        <!-- Tenant Card -->
+        <div class="role-card tenant p-7 flex flex-col">
+            <div class="w-14 h-14 rounded-2xl bg-[#f2f4f6] border border-[#e0e3e5] flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-[#111c2d] text-[28px]" style="font-variation-settings:'FILL' 1;">person</span>
+            </div>
+
+            <p class="text-[11px] font-bold text-[#79849a] uppercase tracking-widest mb-1">I am a</p>
+            <h2 class="text-[24px] font-extrabold text-[#111c2d] mb-2" style="font-family:Manrope,sans-serif;">Tenant</h2>
+            <p class="text-[13px] text-[#505f76] leading-relaxed mb-6 flex-1">
+                Browse available properties, apply to rent, track your payments, and submit maintenance requests.
+            </p>
+
+            <div class="space-y-1.5 mb-7">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[#111c2d] text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    <span class="text-[12px] text-[#505f76]">Browse &amp; apply for properties</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[#111c2d] text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    <span class="text-[12px] text-[#505f76]">View payment history</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[#111c2d] text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    <span class="text-[12px] text-[#505f76]">Submit maintenance requests</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[#111c2d] text-[14px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                    <span class="text-[12px] text-[#505f76]">Manage your lease</span>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <a href="/login"
+                   class="flex items-center justify-center gap-2 w-full py-3 bg-[#111c2d] text-white rounded-xl font-bold text-[13px] hover:opacity-90 transition-opacity"
+                   style="font-family:Manrope,sans-serif;">
+                    Sign In as Tenant
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </a>
+                <a href="/register?role=Tenant"
+                   class="flex items-center justify-center gap-2 w-full py-2.5 bg-[#f2f4f6] border border-[#e0e3e5] text-[#505f76] rounded-xl font-semibold text-[12px] hover:bg-[#eceef0] transition-colors">
+                    Create Tenant Account
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="text-[12px] text-[#aab0bc] mt-10 text-center">
+        Not sure which to pick? You can always sign in normally and the system will direct you.
+    </p>
+
+</main>
+
+<footer class="px-8 py-5 text-center">
+    <p class="text-[12px] text-[#aab0bc]">© 2025 Estate Ledger. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

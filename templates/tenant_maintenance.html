@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Complaints & Maintenance | Estate Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: { extend: { colors: { "error": "#ba1a1a", "secondary": "#505f76", "primary-container": "#111c2d", "surface-container": "#eceef0", "surface": "#f7f9fb", "secondary-container": "#d0e1fb", "on-secondary-container": "#54647a", "outline-variant": "#c6c6cd" },
+        fontFamily: { "headline": ["Manrope"], "body": ["Inter"] },
+        borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" } } }
+    }
+</script>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    body { font-family: 'Inter', sans-serif; background: #f7f9fb; }
+    h1,h2,h3,h4 { font-family: 'Manrope', sans-serif; }
+</style>
+</head>
+<body class="text-[#191c1e] min-h-screen">
+
+<!-- Sidebar -->
+<aside class="h-screen w-60 fixed left-0 top-0 bg-white border-r border-[#e8edf2] shadow-sm flex flex-col py-6 px-3 z-50">
+    <div class="border-b border-[#f0f4f8] pb-4 mb-2 px-2">
+        <div class="text-[16px] font-bold text-[#111c2d] font-headline">Estate Ledger</div>
+        <div class="text-[9px] font-bold tracking-widest text-[#79849a] uppercase mt-0.5">Tenant Portal</div>
+    </div>
+    <nav class="flex-1 space-y-0.5">
+        <a href="/tenant_dashboard" class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-[13px] font-headline">Dashboard</span>
+        </a>
+        <a href="/tenant_payments" class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="text-[13px] font-headline">Payments</span>
+        </a>
+        <a href="/tenant_maintenance" class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#111c2d] text-white font-semibold text-[13px] shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">emergency_home</span>
+            <span class="text-[13px] font-headline">Complaints</span>
+        </a>
+        <a href="/tenant_profile" class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <span class="text-[13px] font-headline">Profile</span>
+        </a>
+        <a href="/tenant_applications" class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span class="text-[13px] font-headline">Applications</span>
+        </a>
+    </nav>
+    <div class="mt-auto px-1 border-t border-[#f0f4f8] pt-3 space-y-1">
+        <a href="/tenant_maintenance" class="w-full flex items-center justify-center gap-2 py-2.5 bg-[#111c2d] text-white rounded-xl font-bold text-[13px] hover:opacity-90 transition-opacity shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            New Request
+        </a>
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#ba1a1a]/80 hover:bg-red-50/60 hover:text-[#ba1a1a] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="text-[13px] font-headline">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Top Header -->
+<header class="fixed top-0 right-0 left-60 h-14 flex items-center justify-between px-8 z-40 bg-white/95 backdrop-blur-md border-b border-[#e8edf2]">
+    <div class="flex items-center bg-[#f2f4f6] border border-[#e0e3e5] px-3 py-1.5 rounded-md w-72 shadow-sm">
+        <span class="material-symbols-outlined text-[#79849a] text-[18px] mr-2">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-[13px] w-full p-0 outline-none" placeholder="Search maintenance history..." type="text"/>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="relative p-1.5 hover:opacity-70 transition-opacity">
+            <span class="material-symbols-outlined text-[#505f76] text-[20px]">notifications</span>
+        </button>
+        <a href="/settings"><span class="material-symbols-outlined text-[#505f76] text-[20px] hover:opacity-70">settings</span></a>
+        <div class="flex items-center gap-2.5">
+            <div class="text-right hidden sm:block">
+                <p class="text-[13px] font-bold text-[#111c2d] leading-tight">{{ session.get('name', 'Tenant') }}</p>
+                <p class="text-[10px] text-[#505f76]">{{ tenant.unit if tenant else 'Tenant' }}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full overflow-hidden bg-[#eceef0] border border-[#e0e3e5]">
+                <img alt="Avatar" class="w-full h-full object-cover" src="{{ tenant.image_url if tenant else 'https://ui-avatars.com/api/?name=Tenant&background=111c2d&color=fff' }}"/>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="ml-60 pt-20 px-6 sm:px-8 pb-12 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Page Header -->
+        <div class="mb-6">
+            <p class="text-[10px] text-[#505f76] tracking-widest font-semibold uppercase mb-1">Tenant Portal</p>
+            <h2 class="text-2xl font-bold text-[#111c2d] font-headline">Maintenance & Complaints</h2>
+            <p class="text-[13px] text-[#505f76] mt-0.5">Submit and track your maintenance requests.</p>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="grid grid-cols-3 gap-4 mb-6">
+            {% set open_count = tickets | selectattr('status', 'equalto', 'Open') | list | length %}
+            {% set progress_count = tickets | selectattr('status', 'equalto', 'In Progress') | list | length %}
+            {% set resolved_count = tickets | selectattr('status', 'equalto', 'Resolved') | list | length %}
+            <div class="bg-white border border-[#e0e3e5] rounded-xl p-4 shadow-sm text-center">
+                <p class="text-[10px] text-[#505f76] font-semibold uppercase tracking-wide mb-1">Open</p>
+                <p class="text-2xl font-bold text-[#ba1a1a] font-headline">{{ open_count }}</p>
+            </div>
+            <div class="bg-white border border-[#e0e3e5] rounded-xl p-4 shadow-sm text-center">
+                <p class="text-[10px] text-[#505f76] font-semibold uppercase tracking-wide mb-1">In Progress</p>
+                <p class="text-2xl font-bold text-[#f57f17] font-headline">{{ progress_count }}</p>
+            </div>
+            <div class="bg-white border border-[#e0e3e5] rounded-xl p-4 shadow-sm text-center">
+                <p class="text-[10px] text-[#505f76] font-semibold uppercase tracking-wide mb-1">Resolved</p>
+                <p class="text-2xl font-bold text-[#1b5e20] font-headline">{{ resolved_count }}</p>
+            </div>
+        </div>
+
+        <!-- Content Grid: Form + Requests List -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+
+            <!-- New Request Form -->
+            <section class="lg:col-span-2 bg-white rounded-2xl border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-[#e0e3e5] flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-[#111c2d] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white text-[17px]">construction</span>
+                    </div>
+                    <div>
+                        <h2 class="text-[14px] font-bold text-[#111c2d] font-headline">Raise New Request</h2>
+                        <p class="text-[11px] text-[#505f76]">Submit an issue for attention.</p>
+                    </div>
+                </div>
+                <form action="/add_maintenance_tenant" method="POST" class="p-5 space-y-3">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#505f76] mb-1">Request Title</label>
+                        <input name="issue" type="text" placeholder="e.g., Leaking faucet in master bath" required
+                            class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-[#111c2d] outline-none"/>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#505f76] mb-1">Category</label>
+                            <select class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-[#111c2d] outline-none">
+                                <option>Plumbing</option>
+                                <option>Electrical</option>
+                                <option>HVAC</option>
+                                <option>Structural</option>
+                                <option>Appliance</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#505f76] mb-1">Urgency</label>
+                            <select class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-[#111c2d] outline-none">
+                                <option>Low (Routine)</option>
+                                <option>Medium (ASAP)</option>
+                                <option>High (Emergency)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#505f76] mb-1">Description</label>
+                        <textarea class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-[#111c2d] outline-none resize-none" placeholder="Describe the issue in detail..." rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="w-full mt-2 py-2.5 bg-[#111c2d] text-white rounded-lg font-bold text-[13px] hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                        Submit Ticket
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Submitted Requests -->
+            <section class="lg:col-span-3 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-[14px] font-bold text-[#111c2d] font-headline">Recent Requests</h2>
+                    <div class="flex gap-1 bg-[#f2f4f6] p-1 rounded-md">
+                        <button class="px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wide bg-[#111c2d] text-white">All</button>
+                        <button class="px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wide text-[#505f76] hover:bg-white transition-colors">Active</button>
+                        <button class="px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wide text-[#505f76] hover:bg-white transition-colors">Resolved</button>
+                    </div>
+                </div>
+
+                {% for ticket in tickets %}
+                <div class="bg-white rounded-2xl border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] p-4 flex gap-4 hover:shadow-md transition-shadow {{ 'opacity-70' if ticket.status|lower == 'resolved' else '' }}">
+                    <div class="w-10 h-10 rounded-lg bg-[#f2f4f6] flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-[20px] text-[#505f76]">build</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <div>
+                                {% if ticket.status|lower == 'resolved' %}
+                                <span class="bg-[#e8f5e9] text-[#1b5e20] text-[9px] font-bold uppercase px-2 py-0.5 rounded-full tracking-widest">{{ ticket.status }}</span>
+                                {% elif ticket.status|lower == 'in progress' %}
+                                <span class="bg-[#fff8e1] text-[#f57f17] text-[9px] font-bold uppercase px-2 py-0.5 rounded-full tracking-widest border border-[#ffecb3]">{{ ticket.status }}</span>
+                                {% else %}
+                                <span class="bg-[#ffdad6] text-[#93000a] text-[9px] font-bold uppercase px-2 py-0.5 rounded-full tracking-widest">{{ ticket.status }}</span>
+                                {% endif %}
+                            </div>
+                            <span class="text-[10px] text-[#79849a] flex-shrink-0">{{ ticket.date_submitted }}</span>
+                        </div>
+                        <h3 class="text-[13px] font-bold text-[#111c2d] font-headline mt-1">{{ ticket.issue }}</h3>
+                        <div class="flex items-center gap-3 mt-2 text-[11px] text-[#505f76] font-semibold uppercase tracking-wide">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">category</span> General</span>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="bg-white rounded-xl border border-[#e0e3e5] p-10 text-center shadow-sm">
+                    <span class="material-symbols-outlined text-[#c6c6cd] text-5xl mb-3 block">construction</span>
+                    <p class="text-[13px] font-semibold text-[#505f76]">No maintenance requests yet</p>
+                    <p class="text-[12px] text-[#79849a] mt-1">Use the form to raise your first request.</p>
+                </div>
+                {% endfor %}
+
+                <!-- Service Stats Card -->
+                <div class="rounded-xl p-5 text-white relative overflow-hidden" style="background: linear-gradient(135deg, #111c2d 0%, #1e3a5f 100%);">
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-white/5 blur-2xl"></div>
+                    <div class="relative z-10">
+                        <p class="text-[9px] font-bold text-white/50 uppercase tracking-widest mb-2">Service Performance</p>
+                        <div class="flex items-baseline gap-3 mb-1">
+                            <span class="text-3xl font-extrabold font-headline">4.8</span>
+                            <div>
+                                <span class="material-symbols-outlined text-yellow-400 text-[16px]" style="font-variation-settings:'FILL' 1;">star_half</span>
+                                <p class="text-[11px] text-white/70">Average resolution rating</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-white/50 mt-2">Avg. response time for urgent requests: <span class="text-white font-bold">14 min</span></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tenant Profile | Estate Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: { extend: { colors: { "error": "#ba1a1a", "secondary": "#505f76", "primary-container": "#111c2d", "surface-container": "#eceef0", "surface": "#f7f9fb", "secondary-container": "#d0e1fb", "on-secondary-container": "#54647a", "error-container": "#ffdad6", "on-error-container": "#93000a", "outline-variant": "#c6c6cd" },
+        fontFamily: { "headline": ["Manrope"], "body": ["Inter"] },
+        borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" } } }
+    }
+</script>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    body { font-family: 'Inter', sans-serif; background: #f7f9fb; }
+    h1,h2,h3,h4 { font-family: 'Manrope', sans-serif; }
+</style>
+</head>
+<body class="text-[#191c1e] min-h-screen">
+
+<!-- Sidebar -->
+<aside class="h-screen w-60 fixed left-0 top-0 bg-white border-r border-[#e8edf2] shadow-sm flex flex-col py-6 px-3 z-50">
+    <div class="border-b border-[#f0f4f8] pb-4 mb-2 px-2">
+        <div class="text-[16px] font-bold text-[#111c2d] font-headline">Estate Ledger</div>
+        <div class="text-[9px] font-bold tracking-widest text-[#79849a] uppercase mt-0.5">Tenant Portal</div>
+    </div>
+    <nav class="flex-1 space-y-0.5">
+        <a href="/tenant_dashboard" class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-[13px] font-headline">Dashboard</span>
+        </a>
+        <a href="/tenant_payments" class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="text-[13px] font-headline">Payments</span>
+        </a>
+        <a href="/tenant_maintenance" class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">emergency_home</span>
+            <span class="text-[13px] font-headline">Complaints</span>
+        </a>
+        <a href="/tenant_profile" class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#111c2d] text-white font-semibold text-[13px] shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <span class="text-[13px] font-headline">Profile</span>
+        </a>
+        <a href="/tenant_applications" class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span class="text-[13px] font-headline">Applications</span>
+        </a>
+    </nav>
+    <div class="mt-auto px-1 border-t border-[#f0f4f8] pt-3 space-y-1">
+        <a href="/tenant_maintenance" class="w-full flex items-center justify-center gap-2 py-2.5 bg-[#111c2d] text-white rounded-xl font-bold text-[13px] hover:opacity-90 transition-opacity shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            New Request
+        </a>
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#ba1a1a]/80 hover:bg-red-50/60 hover:text-[#ba1a1a] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="text-[13px] font-headline">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Top Header -->
+<header class="fixed top-0 right-0 left-60 h-14 flex items-center justify-between px-8 z-40 bg-white/95 backdrop-blur-md border-b border-[#e8edf2]">
+    <div class="flex items-center bg-[#f2f4f6] border border-[#e0e3e5] px-3 py-1.5 rounded-md w-72 shadow-sm">
+        <span class="material-symbols-outlined text-[#79849a] text-[18px] mr-2">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-[13px] w-full p-0 outline-none" placeholder="Search property or docs..." type="text"/>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="p-1.5 hover:opacity-70 transition-opacity">
+            <span class="material-symbols-outlined text-[#505f76] text-[20px]">notifications</span>
+        </button>
+        <a href="/settings"><span class="material-symbols-outlined text-[#505f76] text-[20px] hover:opacity-70">settings</span></a>
+        <div class="flex items-center gap-2.5">
+            <div class="text-right hidden sm:block">
+                <p class="text-[13px] font-bold text-[#111c2d] leading-tight">{{ session.get('name', 'Tenant') }}</p>
+                <p class="text-[10px] text-[#505f76]">{{ tenant.unit if tenant else 'Tenant' }}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full overflow-hidden bg-[#eceef0] border border-[#e0e3e5]">
+                <img alt="Avatar" class="w-full h-full object-cover" src="{{ tenant.image_url if tenant else 'https://ui-avatars.com/api/?name=Tenant&background=111c2d&color=fff' }}"/>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="ml-60 pt-20 px-6 sm:px-8 pb-12 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+            <div>
+                <span class="inline-block text-[9px] uppercase tracking-widest font-bold text-[#505f76] bg-[#d0e1fb] px-2.5 py-1 rounded-full mb-2">Tenant Profile</span>
+                <h2 class="text-2xl font-bold text-[#111c2d] font-headline">{{ session.get('name', 'Tenant') }}</h2>
+                <p class="text-[13px] text-[#505f76] mt-0.5 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">location_on</span>
+                    {{ tenant.property_name if tenant else 'Building A' }}, {{ tenant.unit if tenant else 'Unit 402' }}
+                </p>
+            </div>
+            <div class="flex gap-2">
+                <a href="/settings" class="px-4 py-2 rounded-lg text-[#111c2d] font-semibold text-[13px] flex items-center gap-2 border border-[#e0e3e5] hover:bg-[#f2f4f6] transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">edit</span>
+                    Edit Profile
+                </a>
+                <button class="px-4 py-2 rounded-lg bg-[#111c2d] text-white font-semibold text-[13px] flex items-center gap-2 hover:opacity-90 transition-opacity">
+                    <span class="material-symbols-outlined text-[16px]">mail</span>
+                    Message Management
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Profile Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+
+            <!-- Contact Info -->
+            <div class="bg-white rounded-2xl border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-[#e0e3e5]">
+                    <h3 class="text-[13px] font-bold uppercase tracking-widest text-[#505f76]">Primary Contact</h3>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-widest text-[#79849a] mb-1">Email Address</label>
+                        <div class="text-[13px] font-semibold text-[#111c2d]">{{ session.get('email', 'tenant@example.com') }}</div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-widest text-[#79849a] mb-1">Mobile Phone</label>
+                        <div class="text-[13px] font-semibold text-[#111c2d]">Not provided</div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-widest text-[#79849a] mb-1">Unit</label>
+                        <div class="text-[13px] font-semibold text-[#111c2d]">{{ tenant.unit if tenant else 'N/A' }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lease Summary -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-[#e0e3e5]">
+                    <h3 class="text-[13px] font-bold uppercase tracking-widest text-[#505f76]">Lease Summary</h3>
+                </div>
+                <div class="p-5 grid grid-cols-2 gap-4">
+                    <div class="bg-[#f7f9fb] rounded-lg p-4 border border-[#e0e3e5]">
+                        <p class="text-[10px] font-bold text-[#79849a] uppercase tracking-widest mb-1">Monthly Rent</p>
+                        <p class="text-[18px] font-bold text-[#111c2d] font-headline">{{ tenant.monthly_rent | rupee if tenant and tenant.monthly_rent else '—' }}</p>
+                    </div>
+                    <div class="bg-[#f7f9fb] rounded-lg p-4 border border-[#e0e3e5]">
+                        <p class="text-[10px] font-bold text-[#79849a] uppercase tracking-widest mb-1">Lease Term</p>
+                        <p class="text-[18px] font-bold text-[#111c2d] font-headline">{{ tenant.lease_term if tenant and tenant.lease_term else '—' }}</p>
+                    </div>
+                    <div class="bg-[#f7f9fb] rounded-lg p-4 border border-[#e0e3e5]">
+                        <p class="text-[10px] font-bold text-[#79849a] uppercase tracking-widest mb-1">Lease Start</p>
+                        <p class="text-[16px] font-bold text-[#111c2d] font-headline">{{ tenant.lease_start if tenant and tenant.lease_start else '—' }}</p>
+                    </div>
+                    <div class="bg-[#f7f9fb] rounded-lg p-4 border border-[#e0e3e5]">
+                        <p class="text-[10px] font-bold text-[#79849a] uppercase tracking-widest mb-1">Lease End</p>
+                        <p class="text-[16px] font-bold text-[#111c2d] font-headline">{{ tenant.lease_end if tenant and tenant.lease_end else '—' }}</p>
+                    </div>
+                    <div class="col-span-2 bg-[#f7f9fb] rounded-lg p-4 border border-[#e0e3e5]">
+                        <p class="text-[10px] font-bold text-[#79849a] uppercase tracking-widest mb-1">Unit</p>
+                        <p class="text-[16px] font-bold text-[#111c2d] font-headline">{{ tenant.unit if tenant and tenant.unit else '—' }} · {{ tenant.property_name if tenant and tenant.property_name else 'No property assigned' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lease Documents + Account Standing -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- Documents -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-[#e0e3e5] flex items-center justify-between">
+                    <h3 class="text-[13px] font-bold uppercase tracking-widest text-[#505f76]">Lease Documents</h3>
+                    <div class="flex items-center gap-3 text-[11px] font-bold text-[#505f76]">
+                        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Active Lease</span>
+                        <span>Expires {{ tenant.lease_end if tenant else 'Dec 2024' }}</span>
+                    </div>
+                </div>
+                <div class="p-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    {% for doc in documents %}
+                    <a href="{{ doc.url }}" target="_blank" class="group cursor-pointer block">
+                        <div class="aspect-[4/5] bg-[#f7f9fb] border border-[#e0e3e5] rounded-xl mb-2 flex flex-col items-center justify-center group-hover:border-[#111c2d] group-hover:bg-white transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-[#ba1a1a] text-4xl mb-2">picture_as_pdf</span>
+                            <div class="text-[11px] font-bold text-[#111c2d] px-2 text-center truncate w-full">{{ doc.title }}</div>
+                            <div class="text-[9px] font-semibold text-[#79849a] mt-0.5">{{ doc.uploaded_at }}</div>
+                        </div>
+                    </a>
+                    {% else %}
+                    <div class="col-span-full py-12 text-center">
+                        <span class="material-symbols-outlined text-[#79849a] text-4xl mb-2 opacity-50 block">folder_open</span>
+                        <p class="text-[13px] text-[#505f76] font-medium">No documents uploaded to your vault yet.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Account Standing -->
+            <div class="space-y-4">
+                <!-- Standing Card -->
+                <div class="rounded-xl p-5 text-white relative overflow-hidden" style="background: linear-gradient(135deg, #111c2d 0%, #1e3a5f 100%);">
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-white/5 blur-2xl"></div>
+                    <div class="relative z-10">
+                        <p class="text-[10px] font-bold text-white/50 uppercase tracking-widest mb-3">Account Standing</p>
+                        {% if outstanding %}
+                        <div class="flex items-baseline gap-2 mb-1">
+                            <span class="text-2xl font-bold text-red-300 font-headline">{{ outstanding | rupee }}</span>
+                            <span class="text-[11px] text-white/60">Due this month</span>
+                        </div>
+                        <p class="text-[11px] text-red-300/80">{{ current_month }} rent is unpaid</p>
+                        {% else %}
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="material-symbols-outlined text-green-400 text-[22px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                            <span class="text-[18px] font-bold text-green-300 font-headline">Up to Date</span>
+                        </div>
+                        <p class="text-[11px] text-white/50">{{ current_month }} — rent paid</p>
+                        {% endif %}
+                        <div class="mt-3 pt-3 border-t border-white/10 flex justify-between">
+                            <span class="text-[10px] text-white/40">Total paid (all time)</span>
+                            <span class="text-[11px] font-bold text-white/70">{{ total_paid_ever | rupee }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verified Resident -->
+                <div class="bg-white rounded-2xl border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-[#f2f4f6] flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-[#111c2d] text-2xl" style="font-variation-settings:'FILL' 1;">verified_user</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[14px] text-[#111c2d] font-headline">Verified Resident</h4>
+                        <p class="text-[12px] text-[#505f76] mt-0.5">Tenancy started {{ tenant.lease_start if tenant else 'Feb 2022' }}</p>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="bg-white rounded-2xl border border-[#e8edf2] shadow-[0_2px_12px_rgba(17,28,45,0.06)] overflow-hidden">
+                    <div class="px-4 py-3.5 border-b border-[#e0e3e5]">
+                        <h4 class="text-[13px] font-bold text-[#111c2d] font-headline">Quick Links</h4>
+                    </div>
+                    <div class="p-2">
+                        <a href="/tenant_payments" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-[#f2f4f6] transition-colors group">
+                            <span class="material-symbols-outlined text-[#505f76] text-[18px] group-hover:text-[#111c2d]">payments</span>
+                            <span class="text-[13px] text-[#505f76] group-hover:text-[#111c2d] font-medium">View Payments</span>
+                        </a>
+                        <a href="/tenant_maintenance" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-[#f2f4f6] transition-colors group">
+                            <span class="material-symbols-outlined text-[#505f76] text-[18px] group-hover:text-[#111c2d]">build</span>
+                            <span class="text-[13px] text-[#505f76] group-hover:text-[#111c2d] font-medium">Submit Request</span>
+                        </a>
+                        <a href="/settings" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-[#f2f4f6] transition-colors group">
+                            <span class="material-symbols-outlined text-[#505f76] text-[18px] group-hover:text-[#111c2d]">settings</span>
+                            <span class="text-[13px] text-[#505f76] group-hover:text-[#111c2d] font-medium">Account Settings</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

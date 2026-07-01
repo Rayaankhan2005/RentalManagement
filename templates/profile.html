@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}Resident Profile - {{ tenant.name }} | Estate Ledger{% endblock %}
+{% block content %}
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col py-6 w-56 border-r border-[#e0e3e5] bg-[#eceef0] dark:bg-slate-900 z-50">
+    <div class="px-5 mb-8 flex items-center gap-3">
+        <div class="w-8 h-8 bg-primary-container rounded-md flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
+        </div>
+        <div>
+            <h1 class="font-manrope text-[15px] font-bold text-[#111c2d] dark:text-white leading-tight">Estate Ledger</h1>
+            <p class="text-[9px] uppercase tracking-widest text-[#79849a] font-bold">Management</p>
+        </div>
+    </div>
+    <nav class="flex-1 px-3 space-y-1">
+        <a class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all" href="/dashboard">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="font-manrope text-[13px]">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all" href="/properties">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <span class="font-manrope text-[13px]">Properties</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-md text-[#111c2d] font-semibold bg-white shadow-sm transition-all" href="/tenants">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span class="font-manrope text-[13px]">Tenants</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all" href="/financials">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="font-manrope text-[13px]">Revenue</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all" href="/maintenance">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <span class="font-manrope text-[13px]">Maintenance</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all" href="/settings">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span class="font-manrope text-[13px]">Settings</span>
+        </a>
+        <a href="/applications" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span class="font-manrope text-[13px]">Applications</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all" href="/admin/users">
+            <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+            <span class="font-manrope text-[13px]">Users</span>
+        </a>
+    </nav>
+    <div class="px-4 mt-auto space-y-2 pt-4 border-t border-[#e0e3e5]">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2 rounded-md text-error hover:opacity-70 transition-opacity">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="font-manrope text-[13px]">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-56 h-14 flex items-center justify-between px-8 z-40 bg-[#f7f9fb]/90 backdrop-blur-md border-b border-[#e0e3e5]">
+    <div class="flex items-center bg-white border border-[#e0e3e5] px-3 py-1.5 rounded-md w-72 lg:w-96 shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-[18px] mr-2">arrow_back</span>
+        <a href="/tenants" class="text-[13px] text-secondary hover:text-primary-container transition-colors font-semibold outline-none w-full pr-4 text-left block">Back to Tenants Listing</a>
+    </div>
+    <div class="flex items-center gap-5">
+        <div class="flex items-center gap-2">
+            <button class="relative p-1.5 text-secondary hover:bg-[#eceef0] rounded-md transition-colors">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+            </button>
+        </div>
+        <div class="h-6 w-[1px] bg-outline-variant/40"></div>
+        <div class="flex items-center gap-2.5">
+            <div class="text-right hidden sm:block">
+                <p class="text-[13px] font-bold text-primary-container leading-tight">{{ session.get('name', 'Admin') }}</p>
+                <p class="text-[10px] text-secondary font-medium">{{ session.get('role', 'Admin') }}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-[#eceef0] border border-[#e0e3e5] flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary text-[18px]">person</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content Canvas -->
+<main class="ml-56 pt-20 px-6 sm:px-8 pb-12 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4">
+        
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="mb-5 space-y-2">
+            {% for category, message in messages %}
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-lg border text-[13px] font-medium {{ 'bg-[#e8f5e9] border-[#c8e6c9] text-[#1b5e20]' if category == 'success' else 'bg-[#ffdad6] border-[#ba1a1a]/20 text-[#93000a]' }}">
+                <span class="material-symbols-outlined text-[17px]">{{ 'check_circle' if category == 'success' else 'error' }}</span>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Column: Resident Identity & Stats -->
+            <div class="lg:col-span-8 space-y-6">
+                <!-- Identity Header Section -->
+                <section class="bg-white border border-[#e0e3e5] rounded-xl p-6 flex flex-col md:flex-row items-center md:items-start gap-6 shadow-sm">
+                    <div class="relative">
+                        <img alt="{{ tenant.name }}" class="w-24 h-24 md:w-32 md:h-32 rounded-lg object-cover shadow-sm border border-[#e0e3e5]" src="{{ tenant.image_url }}"/>
+                        <span class="absolute -bottom-2 -right-2 bg-[#e8f5e9] text-[#1b5e20] border border-[#c8e6c9] px-2.5 py-0.5 rounded-md text-[9px] font-bold tracking-widest uppercase">Verified</span>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="mb-1.5 flex justify-between items-start">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-[#79849a]">Primary Resident</span>
+                                <h1 class="text-2xl sm:text-3xl font-bold text-primary-container tracking-tight font-headline">{{ tenant.name }}</h1>
+                            </div>
+                            <span class="hidden sm:inline-flex items-center px-2 py-1 rounded-md bg-[#f2f4f6] text-secondary text-[11px] font-bold uppercase tracking-wide border border-[#e0e3e5]">Active</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-3 md:gap-6 mb-5 mt-3">
+                            <div class="flex items-center gap-2 text-secondary">
+                                <span class="material-symbols-outlined text-[16px]">apartment</span>
+                                <span class="text-[12px] font-medium">{{ tenant.property_name }} — {{ tenant.unit }}</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-secondary">
+                                <span class="material-symbols-outlined text-[16px]">mail</span>
+                                <span class="text-[12px] font-medium">Contact empty</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                            <button class="bg-primary-container text-white px-4 py-2 rounded-lg font-bold text-[12px] flex items-center gap-1.5 transition-opacity hover:opacity-90 shadow-sm">
+                                <span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+                                Message
+                            </button>
+                            <button class="bg-white border border-[#e0e3e5] text-secondary px-4 py-2 rounded-lg font-bold text-[12px] flex items-center gap-1.5 hover:bg-[#f2f4f6] transition-colors">
+                                <span class="material-symbols-outlined text-[16px]">campaign</span>
+                                Notice
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Payment History Section -->
+                <section class="bg-white border border-[#e0e3e5] rounded-xl p-6 shadow-sm">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <h3 class="text-[16px] font-bold text-primary-container font-headline">Payment Ledger</h3>
+                            <p class="text-[12px] text-secondary mt-0.5">Recent financial transactions.</p>
+                        </div>
+                        <button class="text-primary-container text-[12px] font-bold hover:underline">View All</button>
+                    </div>
+                    <div class="space-y-3">
+                        {% for trx in transactions %}
+                        <div class="flex items-center justify-between p-3.5 bg-[#f7f9fb] border border-[#e0e3e5] rounded-lg hover:bg-white transition-colors group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-md bg-[#e8f5e9] flex items-center justify-center text-[#1b5e20] border border-[#c8e6c9]">
+                                    <span class="material-symbols-outlined text-[16px]">check</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-[13px] text-primary-container">{{ trx.month }}</p>
+                                    <p class="text-[11px] text-secondary">{{ trx.date }} • ID: {{ trx.trans_id }}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-[14px] text-primary-container">{{ trx.amount | rupee }}</p>
+                                <span class="text-[9px] font-bold text-[#1b5e20] uppercase">{{ trx.status }}</span>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-6">
+                            <p class="text-[13px] text-secondary">No recorded transactions yet.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Sidebar Actions & Details -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Lease Summary -->
+                <section class="bg-primary-container text-white rounded-xl p-6 relative overflow-hidden shadow-sm">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-[10px] uppercase tracking-widest text-white/70 font-bold mb-4">Lease Agreement</h3>
+                        <div class="mb-6">
+                            <span class="text-white/70 text-[11px] font-medium">Monthly Rent</span>
+                            <p class="text-3xl font-headline font-bold mt-0.5">{{ tenant.monthly_rent | rupee }}</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-white/70 text-[12px]">Start Date</span>
+                                <span class="font-semibold text-[12px]">{{ tenant.lease_start }}</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-white/70 text-[12px]">End Date</span>
+                                <span class="font-semibold text-[12px]">{{ tenant.lease_end }}</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-white/70 text-[12px]">Deposit Held</span>
+                                <span class="font-semibold text-[12px] text-[#e8f5e9]">{{ (tenant.monthly_rent * 1.5) | rupee }}</span>
+                            </div>
+                        </div>
+                        <button class="w-full mt-6 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg font-bold text-[12px] transition-colors border border-white/20">
+                            View Digital Lease
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Active Maintenance -->
+                <section class="bg-white border border-[#e0e3e5] rounded-xl p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-[14px] font-bold text-primary-container font-headline">Maintenance</h3>
+                        {% if maintenance_tickets|length > 0 %}
+                        <span class="bg-[#ffdad6] text-[#93000a] px-2 py-0.5 rounded-md text-[9px] font-bold border border-[#ba1a1a]/20">{{ maintenance_tickets|length }} Active</span>
+                        {% endif %}
+                    </div>
+                    {% for ticket in maintenance_tickets %}
+                    <div class="bg-[#f7f9fb] p-3.5 rounded-lg border border-[#e0e3e5] mb-3 last:mb-0">
+                        <div class="flex items-start gap-2.5 mb-2">
+                            <span class="material-symbols-outlined text-[#f57f17] text-[18px]">build</span>
+                            <div>
+                                <p class="font-bold text-primary-container text-[12px]">{{ ticket.issue }}</p>
+                                <p class="text-[10px] text-secondary mt-0.5">Submitted: {{ ticket.date_submitted }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="text-[12px] text-secondary text-center py-3">No active maintenance tickets.</p>
+                    {% endfor %}
+                </section>
+                
+                <!-- Documents -->
+                <section class="bg-white border border-[#e0e3e5] rounded-xl p-5 shadow-sm">
+                    <h3 class="text-[14px] font-bold text-primary-container font-headline mb-3">Lease & Documents</h3>
+                    
+                    <form action="/upload_document/{{ tenant.id }}" method="POST" enctype="multipart/form-data" class="mb-4">
+                        <div class="flex flex-col gap-2">
+                            <input type="text" name="title" placeholder="Document Title (e.g. ID Proof, Lease)" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[12px] outline-none">
+                            <input type="file" name="file" accept=".pdf,.jpg,.png" required class="text-[11px] w-full text-secondary file:bg-[#eceef0] file:text-[#111c2d] file:border border-[#e0e3e5] file:px-3 file:py-1.5 file:mr-3 file:rounded-md file:text-[11px] file:font-semibold">
+                        </div>
+                        <button type="submit" class="w-full mt-3 py-2 bg-primary-container text-white text-[12px] font-semibold rounded-md hover:opacity-90 transition-opacity">Upload</button>
+                    </form>
+
+                    <div class="space-y-2">
+                        {% for doc in documents %}
+                        <div class="flex items-center justify-between p-2.5 bg-[#f7f9fb] border border-[#e0e3e5] rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-secondary text-[16px]">picture_as_pdf</span>
+                                <div>
+                                    <p class="text-[12px] font-bold text-primary-container">{{ doc.title }}</p>
+                                    <p class="text-[9px] text-secondary">{{ doc.uploaded_at }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <a href="{{ doc.url }}" target="_blank" class="p-1 hover:bg-[#e0e3e5] rounded text-primary-container transition-colors"><span class="material-symbols-outlined text-[16px]">download</span></a>
+                                <form action="/delete_document/{{ doc.id }}" method="POST" class="inline" onsubmit="return confirm('Delete this document?');">
+                                    <button type="submit" class="p-1 hover:bg-[#ffdad6] text-[#ba1a1a] rounded transition-colors flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                                </form>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="py-4 bg-[#f7f9fb] rounded-lg border border-dashed border-[#c6c6cd] text-center">
+                            <span class="material-symbols-outlined text-secondary text-[24px] mb-1">description</span>
+                            <p class="text-[11px] text-secondary font-medium px-4">No documents uploaded.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

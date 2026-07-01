@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Pending Applications | Estate Ledger{% endblock %}
+{% block content %}
+
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col py-6 w-56 border-r border-[#e0e3e5] bg-[#eceef0] dark:bg-slate-900 z-50">
+    <div class="px-5 mb-8 flex items-center gap-3">
+        <div class="w-8 h-8 bg-primary-container rounded-md flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings:'FILL' 1;">architecture</span>
+        </div>
+        <div>
+            <h1 class="font-manrope text-[15px] font-bold text-[#111c2d] dark:text-white leading-tight">Estate Ledger</h1>
+            <p class="text-[9px] uppercase tracking-widest text-[#79849a] font-bold">Admin Dashboard</p>
+        </div>
+    </div>
+    <nav class="flex-1 px-3 space-y-1">
+        <a href="/dashboard" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="font-manrope text-[13px]">Dashboard</span>
+        </a>
+        <a href="/properties" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <span class="font-manrope text-[13px]">Properties</span>
+        </a>
+        <a href="/tenants" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span class="font-manrope text-[13px]">Tenants</span>
+        </a>
+        <a href="/financials" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="font-manrope text-[13px]">Revenue</span>
+        </a>
+        <a href="/maintenance" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <span class="font-manrope text-[13px]">Maintenance</span>
+        </a>
+        <a href="/settings" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span class="font-manrope text-[13px]">Settings</span>
+        </a>
+        <a href="/applications" class="flex items-center gap-3 px-3 py-2 rounded-md text-[#111c2d] font-semibold bg-white shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span class="font-manrope text-[13px]">Applications</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-md text-[#505f76] hover:text-[#111c2d] hover:bg-white/60 transition-all" href="/admin/users">
+            <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+            <span class="font-manrope text-[13px]">Users</span>
+        </a>
+    </nav>
+    <div class="px-4 mt-auto pt-4 border-t border-[#e0e3e5]">
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2 rounded-md text-error hover:opacity-70 transition-opacity">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="font-manrope text-[13px]">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Top Header -->
+<header class="fixed top-0 right-0 left-56 h-14 flex items-center justify-between px-8 z-40 bg-[#f7f9fb]/90 backdrop-blur-md border-b border-[#e0e3e5]">
+    <div class="flex items-center bg-white border border-[#e0e3e5] px-3 py-1.5 rounded-md w-64 shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-[18px] mr-2">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-[13px] w-full p-0 outline-none" placeholder="Search applications..." type="text"/>
+    </div>
+    <div class="flex items-center gap-2.5">
+        <div class="text-right hidden sm:block">
+            <p class="text-[13px] font-bold text-primary-container leading-tight">{{ session.get('name', 'Admin') }}</p>
+            <p class="text-[10px] text-secondary font-medium">{{ session.get('role', 'Admin') }}</p>
+        </div>
+        <div class="w-8 h-8 rounded-full bg-[#eceef0] border border-[#e0e3e5] flex items-center justify-center">
+            <span class="material-symbols-outlined text-secondary text-[18px]">person</span>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="ml-56 pt-20 px-6 sm:px-8 pb-12 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="mb-5 space-y-2">
+            {% for category, message in messages %}
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-lg border text-[13px] font-medium {{ 'bg-[#e8f5e9] border-[#c8e6c9] text-[#1b5e20]' if category == 'success' else 'bg-[#ffdad6] border-[#ba1a1a]/20 text-[#93000a]' }}">
+                <span class="material-symbols-outlined text-[17px]">{{ 'check_circle' if category == 'success' else 'error' }}</span>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- Page Header -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <p class="text-[10px] text-secondary tracking-widest font-semibold uppercase mb-1">Workflow Tracking</p>
+                <h1 class="text-2xl font-bold tracking-tight text-primary-container font-headline">Pending Lease Applications</h1>
+                <p class="text-secondary text-[13px] mt-0.5">Review and manage incoming property applications.</p>
+            </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-xl p-4 border border-[#e0e3e5] shadow-sm flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-[#f0f4f8] flex items-center justify-center text-primary-container">
+                        <span class="material-symbols-outlined text-[18px]">assignment</span>
+                    </div>
+                </div>
+                <p class="text-secondary text-[12px] font-semibold mb-1">Total Pending</p>
+                <h4 class="text-2xl font-bold text-primary-container font-headline">{{ applications|length }}</h4>
+            </div>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="bg-white rounded-xl border border-[#e0e3e5] shadow-sm overflow-hidden mt-6">
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="bg-[#f7f9fb] border-b border-[#e0e3e5]">
+                        <th class="px-5 py-3 text-left text-[10px] uppercase tracking-widest font-bold text-secondary">Applicant Name</th>
+                        <th class="px-5 py-3 text-left text-[10px] uppercase tracking-widest font-bold text-secondary">Target Property</th>
+                        <th class="px-5 py-3 text-left text-[10px] uppercase tracking-widest font-bold text-secondary">Rent</th>
+                        <th class="px-5 py-3 text-left text-[10px] uppercase tracking-widest font-bold text-secondary">Requested Move-In</th>
+                        <th class="px-5 py-3 text-right text-[10px] uppercase tracking-widest font-bold text-secondary">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#f2f4f6]">
+                    {% for app in applications %}
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-5 py-4">
+                            <p class="text-[13px] font-bold text-primary-container">{{ app.applicant_name }}</p>
+                            <p class="text-[11px] text-secondary">Requested: {{ app.lease_term }} months</p>
+                        </td>
+                        <td class="px-5 py-4">
+                            <p class="text-[13px] font-semibold text-primary-container">{{ app.property_name }}</p>
+                        </td>
+                        <td class="px-5 py-4">
+                            <p class="text-[13px] font-semibold text-primary-container">{{ "{:,.0f}".format(app.monthly_income) }}</p>
+                        </td>
+                        <td class="px-5 py-4">
+                            <p class="text-[13px] font-medium text-primary-container">{{ app.move_in_date }}</p>
+                        </td>
+                        <td class="px-5 py-4 text-right">
+                            <div class="flex justify-end gap-2">
+                                <form method="POST" action="/approve_application/{{ app.id }}" style="display:inline;">
+                                    <button type="submit" class="p-1.5 bg-[#e8f5e9] text-[#1b5e20] hover:bg-[#c8e6c9] rounded-md transition-colors flex items-center justify-center group" title="Approve & Assign">
+                                        <span class="material-symbols-outlined text-[18px]">check</span>
+                                    </button>
+                                </form>
+                                <form method="POST" action="/reject_application/{{ app.id }}" style="display:inline;">
+                                    <button type="submit" class="p-1.5 bg-[#fce4ec] text-[#880e4f] hover:bg-[#f8bbd0] rounded-md transition-colors flex items-center justify-center group" title="Decline">
+                                        <span class="material-symbols-outlined text-[18px]">close</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="px-5 py-12 text-center text-secondary text-[13px]">
+                            <span class="material-symbols-outlined text-[32px] text-[#c6c6cd] block mb-2">assignment_turned_in</span>
+                            <p>No pending applications right now. All clear!</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+{% endblock %}

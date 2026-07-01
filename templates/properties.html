@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+{% block title %}Properties Portfolio | Estate Ledger{% endblock %}
+{% block content %}
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col py-6 w-60 border-r border-[#e8edf2] bg-white dark:bg-slate-900 z-50">
+    <div class="px-5 mb-2 flex items-center gap-3 border-b border-[#f0f4f8] pb-4">
+        <div class="rounded-xl w-9 h-9 flex items-center justify-center" style="background: linear-gradient(135deg, #111c2d 0%, #1e3a5f 100%);">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
+        </div>
+        <div>
+            <h1 class="font-manrope text-[15px] font-bold text-[#111c2d] dark:text-white leading-tight">Estate Ledger</h1>
+            <p class="text-[9px] uppercase tracking-widest text-[#79849a] font-bold">Admin Portal</p>
+        </div>
+    </div>
+    <nav class="flex-1 px-3 space-y-0.5 mt-2">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/dashboard">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="font-manrope text-[13px]">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#111c2d] text-white font-semibold text-[13px] shadow-sm" href="/properties">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <span class="font-manrope text-[13px]">Properties</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/tenants">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span class="font-manrope text-[13px]">Tenants</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/financials">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span class="font-manrope text-[13px]">Revenue</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/maintenance">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <span class="font-manrope text-[13px]">Maintenance</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/settings">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span class="font-manrope text-[13px]">Settings</span>
+        </a>
+        <a href="/applications" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span class="font-manrope text-[13px]">Applications</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#505f76] hover:bg-[#f4f7fb] hover:text-[#111c2d] transition-all text-[13px] font-medium" href="/admin/users">
+            <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+            <span class="font-manrope text-[13px]">Users</span>
+        </a>
+    </nav>
+    <div class="px-4 mt-auto border-t border-[#f0f4f8] pt-3 space-y-1">
+        <button onclick="document.getElementById('addPropertyModal').showModal()" class="w-full flex items-center justify-center gap-2 py-2.5 bg-primary-container text-white rounded-lg font-semibold text-[13px] hover:opacity-90 transition-opacity shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            Add Property
+        </button>
+        <a href="/logout" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#ba1a1a]/80 hover:bg-red-50/60 hover:text-[#ba1a1a] transition-all text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="font-manrope text-[13px]">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-60 h-14 flex items-center justify-between px-8 z-40 bg-[#f7f9fb]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-[#e0e3e5]">
+    <div class="flex items-center bg-white border border-[#e0e3e5] px-3 py-1.5 rounded-md w-72 lg:w-96 shadow-sm">
+        <span class="material-symbols-outlined text-secondary text-[18px] mr-2">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-[13px] w-full text-on-surface p-0 outline-none" placeholder="Search properties..." type="text"/>
+    </div>
+    <div class="flex items-center gap-5">
+        <div class="flex items-center gap-2">
+            <button class="relative p-1.5 text-secondary hover:bg-[#eceef0] rounded-md transition-colors">
+                <span class="material-symbols-outlined text-[20px]">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-error rounded-full border border-surface"></span>
+            </button>
+            <button class="p-1.5 text-secondary hover:bg-[#eceef0] rounded-md transition-colors">
+                <span class="material-symbols-outlined text-[20px]">mail</span>
+            </button>
+        </div>
+        <div class="h-6 w-[1px] bg-outline-variant/40"></div>
+        <div class="flex items-center gap-2.5">
+            <div class="text-right hidden sm:block">
+                <p class="text-[13px] font-bold text-primary-container leading-tight">{{ session.get('name', 'Admin') }}</p>
+                <p class="text-[10px] text-secondary font-medium">{{ session.get('role', 'Admin') }}</p>
+            </div>
+            <img alt="Profile" class="w-8 h-8 rounded-full object-cover border border-[#e0e3e5]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvJpj06kbB5j3HkoxFDRXE1iWe9QW_yWVPPRy2vABgFYdz4FU4Dgp5rDjBfH9Gz7ruhtjlRZLucsvQ0Gxhqlgtq6wsSY947dM0qlPTnQEKTv6I9Yv-YaJyGOoUXTmrp9CrAO7pwyU47tG23Ohm-CIBa8b0JwadpJqA_gtXiin-JgNJuUoCMSJAhTpYlmqpTaD9M-PBEjxldBNP4Bbv41UtecVtAvTbkWGS0T3LiXLm9AI33y60M0qfUiCaxc41z5_5Co9iKoO8ZQ"/>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="ml-60 pt-20 px-6 sm:px-8 pb-12 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4">
+        <!-- Page Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-secondary mb-1 block">Management Dashboard</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-primary-container tracking-tight font-headline">Properties Portfolio</h2>
+            </div>
+            <button onclick="document.getElementById('addPropertyModal').showModal()" class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-semibold text-[13px] flex items-center gap-2 shadow-sm hover:opacity-90 transition-opacity w-fit">
+                <span class="material-symbols-outlined text-[18px]">add_business</span>
+                Add New Asset
+            </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="bg-white border border-[#e0e3e5] p-3 rounded-xl flex flex-wrap items-center gap-3 mb-6 shadow-sm">
+            <div class="relative flex-1 min-w-[200px]">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#79849a] text-[18px]">search</span>
+                <input id="propSearch" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md py-1.5 pl-9 pr-4 text-[13px] focus:ring-1 focus:ring-primary-container outline-none" placeholder="Search by name, address..." type="text" oninput="filterProperties()"/>
+            </div>
+            <div class="flex items-center gap-2">
+                <select id="propStatus" class="bg-[#f7f9fb] border border-[#e0e3e5] rounded-md py-1.5 px-3 text-[13px] font-medium focus:ring-1 focus:ring-primary-container cursor-pointer outline-none" onchange="filterProperties()">
+                    <option value="">Status: All</option>
+                    <option value="Full Occupancy">Full Occupancy</option>
+                    <option value="Vacancies">Vacancies</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+                <select id="propType" class="bg-[#f7f9fb] border border-[#e0e3e5] rounded-md py-1.5 px-3 text-[13px] font-medium focus:ring-1 focus:ring-primary-container cursor-pointer outline-none" onchange="filterProperties()">
+                    <option value="">Type: All</option>
+                    <option value="Residential">Residential</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Mixed Use">Mixed Use</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Property List -->
+        <div id="propertyList" class="space-y-4">
+            {% for prop in properties %}
+            <div class="prop-row group bg-white border border-[#e0e3e5] p-4 rounded-xl flex flex-col lg:flex-row items-start lg:items-center gap-5 transition-all duration-300 hover:shadow-md shadow-sm"
+                 data-name="{{ prop.name|lower }}" data-address="{{ prop.address|lower }}" data-status="{{ prop.status }}" data-type="{{ prop.type }}">
+                <div class="w-full lg:w-48 xl:w-56 h-32 rounded-lg overflow-hidden flex-shrink-0">
+                    <img alt="{{ prop.name }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="{{ prop.image_url }}"/>
+                </div>
+                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-center w-full">
+                    <!-- Name & Address -->
+                    <div class="md:col-span-2 xl:col-span-1">
+                        {% if prop.type == 'Commercial' %}
+                        <span class="inline-block px-2 py-0.5 bg-[#f0f4f8] text-[#111c2d] text-[9px] font-bold uppercase tracking-wider rounded-full mb-2">{{ prop.type }}</span>
+                        {% else %}
+                        <span class="inline-block px-2 py-0.5 bg-[#d0e1fb] text-[#38485d] text-[9px] font-bold uppercase tracking-wider rounded-full mb-2">{{ prop.type }}</span>
+                        {% endif %}
+                        <h3 class="text-[14px] font-bold text-primary-container mb-0.5 font-headline">{{ prop.name }}</h3>
+                        <a href="https://www.google.com/maps/search/?api=1&query={{ prop.address | urlencode }}" target="_blank" class="text-[11px] text-[#79849a] hover:text-[#111c2d] flex items-center gap-1 transition-colors">
+                            <span class="material-symbols-outlined text-[13px]">location_on</span>{{ prop.address }}
+                        </a>
+                    </div>
+                    <!-- Occupancy -->
+                    <div>
+                        <div class="flex justify-between items-end mb-1.5">
+                            <span class="text-[11px] font-semibold text-secondary">Occupancy</span>
+                            <span class="text-[13px] font-bold text-primary-container">{{ prop.occupancy_rate }}%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-[#eceef0] rounded-full overflow-hidden">
+                            <div class="h-full bg-primary-container rounded-full" style="width: {{ prop.occupancy_rate }}%"></div>
+                        </div>
+                    </div>
+                    <!-- Revenue -->
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-secondary block mb-1">Monthly Revenue</span>
+                        <div class="text-[18px] font-bold text-primary-container tracking-tight font-headline">{{ prop.monthly_income | rupee }}</div>
+                    </div>
+                    <!-- Status & Actions -->
+                    <div class="flex items-center justify-between xl:justify-end gap-3">
+                        {% if prop.status == 'Full Occupancy' or prop.status == 'Fully Leased' %}
+                        <div class="px-2.5 py-1 bg-[#e8f5e9] text-[#1b5e20] border border-[#c8e6c9] rounded-full text-[10px] font-bold flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>{{ prop.status }}
+                        </div>
+                        {% elif prop.status == 'Maintenance' %}
+                        <div class="px-2.5 py-1 bg-[#ffdad6] text-[#93000a] border border-[#ba1a1a]/20 rounded-full text-[10px] font-bold flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></div>{{ prop.status }}
+                        </div>
+                        {% else %}
+                        <div class="px-2.5 py-1 bg-[#fff8e1] text-[#f57f17] border border-[#ffecb3] rounded-full text-[10px] font-bold flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-amber-400"></div>{{ prop.status }}
+                        </div>
+                        {% endif %}
+                        <div class="flex gap-1.5">
+                            <button
+                                data-id="{{ prop.id }}" data-name="{{ prop.name|escape }}" data-address="{{ prop.address|escape }}"
+                                data-units="{{ prop.units }}" data-income="{{ prop.monthly_income }}" data-status="{{ prop.status }}"
+                                data-type="{{ prop.type }}" data-occupancy="{{ prop.occupancy_rate or '' }}" data-image="{{ prop.image_url or '' }}"
+                                onclick="openEditProperty(this)"
+                                class="w-8 h-8 rounded-md bg-[#f2f4f6] hover:bg-primary-container hover:text-white transition-all flex items-center justify-center border border-[#e0e3e5]">
+                                <span class="material-symbols-outlined text-[16px]">edit</span>
+                            </button>
+                            <form action="/delete_property/{{ prop.id }}" method="POST" onsubmit="return confirm('Archive this asset?')">
+                                <button type="submit" class="w-8 h-8 rounded-md bg-[#f2f4f6] hover:bg-error hover:text-white transition-all flex items-center justify-center border border-[#e0e3e5]">
+                                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-span-full py-16 text-center border-2 border-dashed border-[#e0e3e5] rounded-xl bg-[#f8fafc]">
+                <div class="w-16 h-16 bg-white shrink-0 shadow-sm border border-[#e0e3e5] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-[28px] text-[#79849a]">domain_disabled</span>
+                </div>
+                <h3 class="text-[16px] font-bold text-primary-container font-headline mb-1">No Properties Found</h3>
+                <p class="text-[13px] text-secondary max-w-sm mx-auto">There are currently no properties in the system. Click "Add Property" to create your first portfolio asset.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Empty state -->
+        <div id="propEmptyState" class="hidden bg-white border border-[#e0e3e5] rounded-xl p-12 text-center shadow-sm">
+            <span class="material-symbols-outlined text-[#c6c6cd] text-5xl mb-3 block">search_off</span>
+            <p class="text-[#79849a] font-semibold text-[14px]">No properties match your search</p>
+            <p class="text-[12px] text-[#79849a] mt-1">Try adjusting the filters or search term.</p>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-8 flex items-center justify-between">
+            <p class="text-[13px] text-secondary font-medium">
+                Showing <span class="text-primary-container font-bold">{{ properties|length }}</span>
+                of <span class="text-primary-container font-bold">{{ total }}</span> properties
+            </p>
+            {% if total_pages > 1 %}
+            <div class="flex gap-1.5">
+                {% if page > 1 %}
+                <a href="/properties?page={{ page - 1 }}" class="w-8 h-8 rounded-md border border-[#e0e3e5] flex items-center justify-center text-secondary hover:bg-[#f2f4f6] transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </a>
+                {% else %}
+                <span class="w-8 h-8 rounded-md border border-[#e0e3e5] flex items-center justify-center text-[#c6c6cd] cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </span>
+                {% endif %}
+
+                {% for p in range(1, total_pages + 1) %}
+                {% if p == page %}
+                <span class="w-8 h-8 rounded-md bg-primary-container text-white font-bold text-[13px] shadow-sm flex items-center justify-center">{{ p }}</span>
+                {% elif p == 1 or p == total_pages or (p >= page - 1 and p <= page + 1) %}
+                <a href="/properties?page={{ p }}" class="w-8 h-8 rounded-md border border-[#e0e3e5] text-secondary font-medium text-[13px] hover:bg-[#f2f4f6] transition-colors flex items-center justify-center">{{ p }}</a>
+                {% elif p == page - 2 or p == page + 2 %}
+                <span class="w-8 h-8 flex items-center justify-center text-secondary text-[13px]">…</span>
+                {% endif %}
+                {% endfor %}
+
+                {% if page < total_pages %}
+                <a href="/properties?page={{ page + 1 }}" class="w-8 h-8 rounded-md border border-[#e0e3e5] flex items-center justify-center text-secondary hover:bg-[#f2f4f6] transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </a>
+                {% else %}
+                <span class="w-8 h-8 rounded-md border border-[#e0e3e5] flex items-center justify-center text-[#c6c6cd] cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </span>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+
+<!-- Add Property Modal -->
+<dialog id="addPropertyModal" class="p-6 rounded-xl shadow-2xl backdrop:bg-black/50 bg-white w-full max-w-md">
+    <h3 class="text-[17px] font-bold text-primary-container mb-5 font-headline">Add New Asset</h3>
+    <form method="POST" action="/add_property" class="space-y-3">
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Property Name</label>
+            <input type="text" name="name" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Address</label>
+            <input type="text" name="address" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Units</label>
+                <input type="number" name="units" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Status</label>
+                <select name="status" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                    <option value="Available">Available</option>
+                    <option value="Full Occupancy">Full Occupancy</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+            </div>
+        </div>
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Monthly Income (₹)</label>
+            <input type="number" name="monthly_income" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Type</label>
+            <select name="type" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                <option value="Residential">Residential</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Mixed Use">Mixed Use</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Image URL <span class="text-[#aaa] font-normal">(optional)</span></label>
+            <input type="url" name="image_url" placeholder="https://..." class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div class="flex justify-end gap-3 mt-5">
+            <button type="button" onclick="document.getElementById('addPropertyModal').close()" class="px-4 py-2 rounded-md text-secondary font-semibold text-[13px] hover:bg-[#f2f4f6] transition-colors">Cancel</button>
+            <button type="submit" class="bg-primary-container text-white px-5 py-2 rounded-md font-semibold text-[13px]">Save Property</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Edit Property Modal -->
+<dialog id="editPropertyModal" class="p-6 rounded-xl shadow-2xl backdrop:bg-black/50 bg-white w-full max-w-md">
+    <h3 class="text-[17px] font-bold text-primary-container mb-5 font-headline">Modify Property</h3>
+    <form id="editPropertyForm" method="POST" class="space-y-3">
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Property Name</label>
+            <input type="text" name="name" id="editPropName" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Address</label>
+            <input type="text" name="address" id="editPropAddress" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Units</label>
+                <input type="number" name="units" id="editPropUnits" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Status</label>
+                <select name="status" id="editPropStatus" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                    <option value="Available">Available</option>
+                    <option value="Full Occupancy">Full Occupancy</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+            </div>
+        </div>
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Monthly Income (₹)</label>
+            <input type="number" name="monthly_income" id="editPropIncome" required class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+        </div>
+        <div>
+            <label class="block text-[12px] font-semibold text-secondary mb-1">Type</label>
+            <select name="type" id="editPropType" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+                <option value="Residential">Residential</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Mixed Use">Mixed Use</option>
+            </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Occupancy %</label>
+                <input type="number" name="occupancy_rate" id="editPropOccupancy" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+            <div>
+                <label class="block text-[12px] font-semibold text-secondary mb-1">Image URL</label>
+                <input type="text" name="image_url" id="editPropImage" class="w-full bg-[#f7f9fb] border border-[#e0e3e5] rounded-md px-3 py-2 text-[13px] focus:ring-1 focus:ring-primary-container outline-none">
+            </div>
+        </div>
+        <div class="flex justify-end gap-3 mt-5">
+            <button type="button" onclick="document.getElementById('editPropertyModal').close()" class="px-4 py-2 rounded-md text-secondary font-semibold text-[13px] hover:bg-[#f2f4f6] transition-colors">Cancel</button>
+            <button type="submit" class="bg-primary-container text-white px-5 py-2 rounded-md font-semibold text-[13px]">Update Asset</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+function openEditProperty(btn) {
+    const d = btn.dataset;
+    document.getElementById('editPropName').value = d.name;
+    document.getElementById('editPropAddress').value = d.address;
+    document.getElementById('editPropUnits').value = d.units;
+    document.getElementById('editPropIncome').value = d.income;
+    document.getElementById('editPropStatus').value = d.status;
+    document.getElementById('editPropType').value = d.type;
+    document.getElementById('editPropOccupancy').value = d.occupancy;
+    document.getElementById('editPropImage').value = d.image;
+    document.getElementById('editPropertyForm').action = '/edit_property/' + d.id;
+    document.getElementById('editPropertyModal').showModal();
+}
+
+function filterProperties() {
+    const query = document.getElementById('propSearch').value.toLowerCase().trim();
+    const status = document.getElementById('propStatus').value;
+    const type   = document.getElementById('propType').value;
+    const rows   = document.querySelectorAll('.prop-row');
+    let visible  = 0;
+
+    rows.forEach(row => {
+        const nameMatch   = !query  || row.dataset.name.includes(query) || row.dataset.address.includes(query);
+        const statusMatch = !status || row.dataset.status === status || row.dataset.status.includes(status);
+        const typeMatch   = !type   || row.dataset.type === type;
+        const show = nameMatch && statusMatch && typeMatch;
+        row.style.display = show ? '' : 'none';
+        if (show) visible++;
+    });
+
+    const empty = document.getElementById('propEmptyState');
+    if (empty) empty.classList.toggle('hidden', visible > 0);
+}
+</script>
+</main>
+{% endblock %}
